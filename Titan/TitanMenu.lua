@@ -43,7 +43,7 @@ function TitanPanelRightClickMenu_Toggle()
 		menu.point = "BOTTOMLEFT";
 		menu.relativePoint = "TOPLEFT";
 	end
-	ToggleDropDownMenu(1, nil, menu, "TitanPanel" .. TITAN_PANEL_SELECTED .. "Button", TitanUtils_Max(x - 40, 0) / fontscale, 0);
+	TitanPanel_ToggleDropDownMenu(1, nil, menu, "TitanPanel" .. TITAN_PANEL_SELECTED .. "Button", TitanUtils_Max(x - 40, 0) / fontscale, 0);
 	
 	-- Adjust menu position if it's off the screen/scaled
 	local listFrame = getglobal("DropDownList"..UIDROPDOWNMENU_MENU_LEVEL);	

@@ -1,5 +1,5 @@
 --[[
-  WeaponQuickSwap - by CapnBry
+  TitanWeaponQuickSwap - by CapnBry
   A script for moving weapons by name between hands, taking slot locking into account.
   
   Public Domain.  Feel free to use any of this code or ideas in your own mods
@@ -7,35 +7,35 @@
 
 -- Unit variable to hold the stack of weapon swaps
 local wswap = nil;
-local WeaponSwap_IsSwapping = nil;
+local TitanWeaponSwap_IsSwapping = nil;
 
 --
 -- "Exported" functions for the user
 --
-function MageWeaponSwap(...)
+function TitanMageWeaponSwap(...)
 	-- insert them backwards!  off, main like a stack
   table.insert(arg, 1, 18);
   table.insert(arg, 1, 16);
-	return WeaponQuickSwap_WeaponSwapCommon(arg);  
+	return TitanWeaponQuickSwap_WeaponSwapCommon(arg);  
 end
 
-function WeaponSwap(...)
+function TitanWeaponSwap(...)
 	-- insert them backwards!  off, main like a stack
 	table.insert(arg, 1, 17);
   table.insert(arg, 1, 16);
-	return WeaponQuickSwap_WeaponSwapCommon(arg);  	
+	return TitanWeaponQuickSwap_WeaponSwapCommon(arg);  	
 end
 
 --
 -- Internal functions and callbacks
 --
-function WeaponQuickSwap_OnLoad()
+function TitanWeaponQuickSwap_OnLoad()
 	if not Print then Print = function (x)
     ChatFrame1:AddMessage(x, 1.0, 1.0, 1.0);
   	end
   end
 
-	if not WeaponSetsExchange then WeaponSetsExchange = WeaponSwap; end;
+	if not WeaponSetsExchange then WeaponSetsExchange = TitanWeaponSwap; end;
 	
 	this:RegisterEvent("ITEM_LOCK_CHANGED");
 	--this:RegisterEvent("UPDATE_BONUS_ACTIONBAR");
@@ -44,25 +44,25 @@ function WeaponQuickSwap_OnLoad()
   --this:RegisterEvent("UNIT_MODEL_CHANGED");
 end
 
-function WeaponQuickSwap_OnEvent(...)
+function TitanWeaponQuickSwap_OnEvent(...)
   if (arg[1] == "ITEM_LOCK_CHANGED") and not arg[2] then
-		return WeaponQuickSwap_ExecuteSwapIteration();  	
+		return TitanWeaponQuickSwap_ExecuteSwapIteration();  	
   end
 end
 
-local function swaplist_push(list, sb, si, db, di)
+local function TitanSwaplist_push(list, sb, si, db, di)
   list = { next = list, sb = sb, si = si, db = db, di = di };
   return list;
 end
 
-local function swaplist_popfirst(list)
+local function TitanSwaplist_popfirst(list)
   if not list then return; end
 
   list = list.next;
   return list;
 end
 
-function WeaponQuickSwap_ItemIsLocked(bag,slot)
+function TitanWeaponQuickSwap_ItemIsLocked(bag,slot)
 	if bag == -1 and slot == -1 then return false; end
 
 	if bag == -1 then
@@ -73,7 +73,7 @@ function WeaponQuickSwap_ItemIsLocked(bag,slot)
   end
 end
 
-function WeaponQuickSwap_AnyItemLocked()
+function TitanWeaponQuickSwap_AnyItemLocked()
 	-- Checks all the bags and the 3 equip slots to see if any slot is still locked
   for i=0,NUM_BAG_FRAMES do
     for j=1,GetContainerNumSlots(i) do
@@ -87,17 +87,17 @@ function WeaponQuickSwap_AnyItemLocked()
 	return IsInventoryItemLocked(16) or IsInventoryItemLocked(17) or IsInventoryItemLocked(18);
 end
 
-function WeaponQuickSwap_ExecuteSwapIteration()
+function TitanWeaponQuickSwap_ExecuteSwapIteration()
   if not wswap then 
-  	if WeaponSwap_IsSwapping and not WeaponQuickSwap_AnyItemLocked() then
-  		return WeaponQuickSwap_OnSwapComplete();
+  	if TitanWeaponSwap_IsSwapping and not TitanWeaponQuickSwap_AnyItemLocked() then
+  		return TitanWeaponQuickSwap_OnSwapComplete();
   	end
   	
   	return;
 	end
 
-	if WeaponQuickSwap_ItemIsLocked(wswap.sb, wswap.si) or
-  	WeaponQuickSwap_ItemIsLocked(wswap.db, wswap.di) then
+	if TitanWeaponQuickSwap_ItemIsLocked(wswap.sb, wswap.si) or
+  	TitanWeaponQuickSwap_ItemIsLocked(wswap.db, wswap.di) then
   	return;
   end
 
@@ -117,25 +117,25 @@ function WeaponQuickSwap_ExecuteSwapIteration()
   	PickupContainerItem(wswap.db, wswap.di);
   end
 
-  wswap = swaplist_popfirst(wswap);
-  if wswap and not WeaponQuickSwap_PerformSlowerSwap then
-  	return WeaponQuickSwap_ExecuteSwapIteration();
+  wswap = TitanSwaplist_popfirst(wswap);
+  if wswap and not TitanWeaponQuickSwap_PerformSlowerSwap then
+  	return TitanWeaponQuickSwap_ExecuteSwapIteration();
   end
 end
 
-function WeaponQuickSwap_OnSwapComplete()
-	WeaponSwap_IsSwapping = nil;
+function TitanWeaponQuickSwap_OnSwapComplete()
+	TitanWeaponSwap_IsSwapping = nil;
 	-- this is just here to allow people to hook the completion event
 end
 
-function WeaponQuickSwap_OnSwapError(error)
-	WeaponSwap_IsSwapping = nil;
+function TitanWeaponQuickSwap_OnSwapError(error)
+	TitanWeaponSwap_IsSwapping = nil;
 	
 	-- this is just here to allow people to hook the completion event
   return Print(error);
 end
 
-function WeaponQuickSwap_GetItemName(bag, slot)
+function TitanWeaponQuickSwap_GetItemName(bag, slot)
   local linktext = nil;
   
   if (bag == -1) then
@@ -153,12 +153,12 @@ function WeaponQuickSwap_GetItemName(bag, slot)
   end
 end
 
-function WeaponQuickSwap_FindItem(name, skipcount)
+function TitanWeaponQuickSwap_FindItem(name, skipcount)
 	skipcount = skipcount or 0;
 	
 	-- First check the inventory slots 16, 17 and 18
   for i= 16,18,1 do
-    if (WeaponQuickSwap_GetItemName(-1,i) == name) then 
+    if (TitanWeaponQuickSwap_GetItemName(-1,i) == name) then 
     	if skipcount == 0 then return -1,i; end
     	skipcount = skipcount - 1;
     end
@@ -167,7 +167,7 @@ function WeaponQuickSwap_FindItem(name, skipcount)
   -- not found check bags
   for i=NUM_BAG_FRAMES,0,-1 do
     for j=GetContainerNumSlots(i),1,-1 do
-	    if (WeaponQuickSwap_GetItemName(i,j) == name) then 
+	    if (TitanWeaponQuickSwap_GetItemName(i,j) == name) then 
 	    	if skipcount == 0 then return i,j; end
 	    	skipcount = skipcount - 1;
 	    end
@@ -177,7 +177,7 @@ function WeaponQuickSwap_FindItem(name, skipcount)
   -- not found return nil,nil implicitly
 end
 
-function WeaponQuickSwap_FindLastEmptyBagSlot(skipcount, bag_affinity, slot_affinity)
+function TitanWeaponQuickSwap_FindLastEmptyBagSlot(skipcount, bag_affinity, slot_affinity)
   skipcount = skipcount or 0;
   
   -- try to put the item in the requested affinity, if possible
@@ -221,7 +221,7 @@ function WeaponQuickSwap_FindLastEmptyBagSlot(skipcount, bag_affinity, slot_affi
   -- not found return nil,nil implicitly
 end
 
-function WeaponQuickSwap_FindCurrentSetIndex(mainhandslot, offhandslot, startIndex, setsList)
+function TitanWeaponQuickSwap_FindCurrentSetIndex(mainhandslot, offhandslot, startIndex, setsList)
 	-- loop through the paramters and find what we have in our hands  
   local main, off;
   local argidx = startIndex;
@@ -236,8 +236,8 @@ function WeaponQuickSwap_FindCurrentSetIndex(mainhandslot, offhandslot, startInd
 
   	--Print("Checking:"..main..","..off);
   	
-		if (main == "*" or WeaponQuickSwap_GetItemName(-1, mainhandslot) == main) and 
-  		(off == "*" or WeaponQuickSwap_GetItemName(-1, offhandslot) == off) then
+		if (main == "*" or TitanWeaponQuickSwap_GetItemName(-1, mainhandslot) == main) and 
+  		(off == "*" or TitanWeaponQuickSwap_GetItemName(-1, offhandslot) == off) then
   		--Print("Found set at idx:"..argidx);
   		retVal = argidx;
   		break;
@@ -249,24 +249,24 @@ function WeaponQuickSwap_FindCurrentSetIndex(mainhandslot, offhandslot, startInd
   return retVal;
 end
 
-function WeaponQuickSwap_WeaponSwapCommon(arg)
+function TitanWeaponQuickSwap_WeaponSwapCommon(arg)
   -- I explicitly use arg as a parameter instead of ... to prevent
   -- having to call unpack on the arg list from the caller
 
-	if WeaponSwap_IsSwapping then 
+	if TitanWeaponSwap_IsSwapping then 
 		return
 	end
 
-	WeaponSwap_IsSwapping = 1;
+	TitanWeaponSwap_IsSwapping = 1;
 	wswap = nil;
-	WeaponQuickSwap_PerformSlowerSwap = nil;
+	TitanWeaponQuickSwap_PerformSlowerSwap = nil;
 	--if CursorHasItem() then ResetCursor() end
 
   local mainhandslot, offhandslot = arg[1], arg[2];
   local main, off;
 
 	--Print("Hands are:"..mainhandslot..","..offhandslot);
-  local matchingsetidx = WeaponQuickSwap_FindCurrentSetIndex(mainhandslot, offhandslot, 3, arg);
+  local matchingsetidx = TitanWeaponQuickSwap_FindCurrentSetIndex(mainhandslot, offhandslot, 3, arg);
 	
 	-- if we found a match, and there is at least one weapon speficied in the next
 	-- set, then use that set.  Else use the first 2
@@ -281,27 +281,27 @@ function WeaponQuickSwap_WeaponSwapCommon(arg)
   if not off then off = ""; end
   
   if not main then
-  	return WeaponQuickSwap_OnSwapError("No weapons set found to switch.  Not enough arguments?");
+  	return TitanWeaponQuickSwap_OnSwapError("No weapons set found to switch.  Not enough arguments?");
   end
   
   -- see what's already set up
-  local m_ok = main == "*" or WeaponQuickSwap_GetItemName(-1, mainhandslot) == main;
-  local o_ok = off == "*" or WeaponQuickSwap_GetItemName(-1, offhandslot) == off;
+  local m_ok = main == "*" or TitanWeaponQuickSwap_GetItemName(-1, mainhandslot) == main;
+  local o_ok = off == "*" or TitanWeaponQuickSwap_GetItemName(-1, offhandslot) == off;
   
   local m_sb, m_si = -1, mainhandslot;
   if not m_ok then 
   	if main == "" then
   		m_sb, m_si = -1, -1;
   	else
-  		m_sb, m_si = WeaponQuickSwap_FindItem(main);
+  		m_sb, m_si = TitanWeaponQuickSwap_FindItem(main);
   		-- if FindItem returned the offhand weapon and it is already ok
   		-- don't remove it.  Look harder
   		if o_ok and m_sb == -1 and m_si == offhandslot then
-  			m_sb, m_si = WeaponQuickSwap_FindItem(main, 1);
+  			m_sb, m_si = TitanWeaponQuickSwap_FindItem(main, 1);
   		end
   	end
   	if not (m_sb and m_si) then
-			return WeaponQuickSwap_OnSwapError("Can not find mainhand item: "..main);
+			return TitanWeaponQuickSwap_OnSwapError("Can not find mainhand item: "..main);
   	end
   end -- if not m_ok
 
@@ -315,13 +315,13 @@ function WeaponQuickSwap_WeaponSwapCommon(arg)
   	if off == "" then
     	o_sb, o_si = -1, -1;
   	else
-  		o_sb, o_si = WeaponQuickSwap_FindItem(off, multiinst);
+  		o_sb, o_si = TitanWeaponQuickSwap_FindItem(off, multiinst);
   		-- note that here we don't have to "look harder" because
   		-- that would mean that both weapons are the same so multinst
   		-- would already be set to 1
   	end
   	if not (o_sb and o_si) then
-			return WeaponQuickSwap_OnSwapError("Can not find offhand item: "..off);
+			return TitanWeaponQuickSwap_OnSwapError("Can not find offhand item: "..off);
   	end
   end  -- if not o_ok
 
@@ -333,7 +333,7 @@ function WeaponQuickSwap_WeaponSwapCommon(arg)
     PickupInventoryItem(mainhandslot);
   	PickupContainerItem(o_sb, o_si);
     PickupInventoryItem(offhandslot);
-		WeaponQuickSwap_LastOffSource = { bag = o_sb, slot = o_si }; 
+		TitanWeaponQuickSwap_LastOffSource = { bag = o_sb, slot = o_si }; 
     return;
   end
 
@@ -359,19 +359,19 @@ function WeaponQuickSwap_WeaponSwapCommon(arg)
     if (m_sb == -1 and m_si == -1) then
     	-- and the main is not going to the off: put it in a bag
     	if not (o_sb == -1 and o_si == mainhandslot) then
-        local bb, bi = WeaponQuickSwap_FindLastEmptyBagSlot(skipcount);
+        local bb, bi = TitanWeaponQuickSwap_FindLastEmptyBagSlot(skipcount);
         if not (bb and bi) then 
-        	return WeaponQuickSwap_OnSwapError("Not enough empty bag slots to perform swap."); 
+        	return TitanWeaponQuickSwap_OnSwapError("Not enough empty bag slots to perform swap."); 
         end
         skipcount = skipcount + 1;
-    		wswap = swaplist_push(wswap, -1, mainhandslot, bb, bi);
+    		wswap = TitanSwaplist_push(wswap, -1, mainhandslot, bb, bi);
     		
     		-- when moving A,"" -> "",B where A is a 2h, the offhand doesn't lock properly
     		-- so work around it by swapping slowly (only one swap per lock notify)
-    		WeaponQuickSwap_PerformSlowerSwap = true;
+    		TitanWeaponQuickSwap_PerformSlowerSwap = true;
       end
     else
-		  wswap = swaplist_push(wswap, m_sb, m_si, -1, mainhandslot);
+		  wswap = TitanSwaplist_push(wswap, m_sb, m_si, -1, mainhandslot);
     end
   end
   
@@ -381,18 +381,18 @@ function WeaponQuickSwap_WeaponSwapCommon(arg)
       if not (m_sb == -1 and m_si == offhandslot) then
    
         local bb, bi;
-				if WeaponQuickSwap_LastOffSource then
-        	bb, bi = WeaponQuickSwap_FindLastEmptyBagSlot(skipcount, 
-        		WeaponQuickSwap_LastOffSource.bag, WeaponQuickSwap_LastOffSource.slot);
+				if TitanWeaponQuickSwap_LastOffSource then
+        	bb, bi = TitanWeaponQuickSwap_FindLastEmptyBagSlot(skipcount, 
+        		TitanWeaponQuickSwap_LastOffSource.bag, TitanWeaponQuickSwap_LastOffSource.slot);
         else
-        	bb, bi = WeaponQuickSwap_FindLastEmptyBagSlot(skipcount);
+        	bb, bi = TitanWeaponQuickSwap_FindLastEmptyBagSlot(skipcount);
         end
         
         if not (bb and bi) then 
-        	return WeaponQuickSwap_OnSwapError("Not enough empty bag slots to perform swap."); 
+        	return TitanWeaponQuickSwap_OnSwapError("Not enough empty bag slots to perform swap."); 
         end
         skipcount = skipcount + 1;
-    		wswap = swaplist_push(wswap, -1, offhandslot, bb, bi);
+    		wswap = TitanSwaplist_push(wswap, -1, offhandslot, bb, bi);
       end
     else
       -- if the main hand weapon is coming from the offhand slot
@@ -404,35 +404,35 @@ function WeaponQuickSwap_WeaponSwapCommon(arg)
     		-- don't set o_sb, o_si they're tested later
     	end
     	
-		  wswap = swaplist_push(wswap, o_sb, o_si, -1, offhandslot);
+		  wswap = TitanSwaplist_push(wswap, o_sb, o_si, -1, offhandslot);
     end
   end
   
   -- Special Case: Moving off to main, and not main to off
   -- This is because maybe the main hand weapon is main only
   if (m_sb == -1 and m_si == offhandslot) and not (o_sb == -1 and o_si == mainhandslot) then
-    local bb, bi = WeaponQuickSwap_FindLastEmptyBagSlot(skipcount);
+    local bb, bi = TitanWeaponQuickSwap_FindLastEmptyBagSlot(skipcount);
     if not (bb and bi) then 
-    	return WeaponQuickSwap_OnSwapError("Not enough empty bag slots to perform swap."); 
+    	return TitanWeaponQuickSwap_OnSwapError("Not enough empty bag slots to perform swap."); 
     end
     skipcount = skipcount + 1;
-  	wswap = swaplist_push(wswap, -1, mainhandslot, bb, bi);
+  	wswap = TitanSwaplist_push(wswap, -1, mainhandslot, bb, bi);
   end
 
   -- Same thing for off hand
   if (o_sb == -1 and o_si == mainhandslot) and not (m_sb == -1 and m_si == offhandslot) then
-    local bb, bi = WeaponQuickSwap_FindLastEmptyBagSlot(skipcount);
+    local bb, bi = TitanWeaponQuickSwap_FindLastEmptyBagSlot(skipcount);
     if not (bb and bi) then 
-    	return WeaponQuickSwap_OnSwapError("Not enough empty bag slots to perform swap."); 
+    	return TitanWeaponQuickSwap_OnSwapError("Not enough empty bag slots to perform swap."); 
     end
     skipcount = skipcount + 1;
-  	wswap = swaplist_push(wswap, -1, 17, bb, bi);
+  	wswap = TitanSwaplist_push(wswap, -1, 17, bb, bi);
   end
 
 	if o_sb ~= -1 then 
-		WeaponQuickSwap_LastOffSource = { bag = o_sb, slot = o_si }; 
+		TitanWeaponQuickSwap_LastOffSource = { bag = o_sb, slot = o_si }; 
 	end
 	
   -- Start moving
-	return WeaponQuickSwap_ExecuteSwapIteration(); 
+	return TitanWeaponQuickSwap_ExecuteSwapIteration(); 
 end

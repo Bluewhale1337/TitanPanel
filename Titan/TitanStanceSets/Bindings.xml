@@ -1,8 +1,8 @@
 <Bindings>
-	<Binding name="TOGGLESTANCESETSDLG" header="STANCESETS">
-		StanceSets_Toggle();
+	<Binding name="TOGGLESTANCESETSDLG" header="TitanStanceSetS">
+		TitanStanceSets_Toggle();
 	</Binding>
-	<Binding name="STANCESETNEXT">
-		StanceSets_Next();
+	<Binding name="TitanStanceSetNEXT">
+		TitanStanceSets_Next();
 	</Binding>
 </Bindings>

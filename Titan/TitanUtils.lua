@@ -666,7 +666,7 @@ end
 
 -- There's obvious bug in Blizzard code to handle the drop down menu offscreen cases.
 -- I overwrote this function in order to do it right
-function ToggleDropDownMenu(level, value, dropDownFrame, anchorName, xOffset, yOffset)
+function TitanPanel_ToggleDropDownMenu(level, value, dropDownFrame, anchorName, xOffset, yOffset)
 	if ( not level ) then
 		level = 1;
 	end

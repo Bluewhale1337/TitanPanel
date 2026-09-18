@@ -1,15 +1,15 @@
 -- English
 
-STANCESETS_TITLE = "Titan Stance Set";
-STANCESETS_VERSION = "1.0.0";
-STANCESETS_NAME = STANCESETS_TITLE .." v".. STANCESETS_VERSION;
+TitanStanceSetS_TITLE = "Titan Stance Set";
+TitanStanceSetS_VERSION = "1.0.0";
+TitanStanceSetS_NAME = TitanStanceSetS_TITLE .." v".. TitanStanceSetS_VERSION;
 
-STANCESETS_CLOSE = "Close";
+TitanStanceSetS_CLOSE = "Close";
 
 ATLAS_OPTIONS_SHOWSTANCE = "Show Stance";
 
 -- default strings
-STANCESETS_LOCALE = {
+TitanStanceSetS_LOCALE = {
 	menu = "Stance Set",
 	tooltip = "Stance Set",
 	cbutton = "Stance Set",

@@ -1016,15 +1016,15 @@ end
 
 local TITAN_HONORPLUS_BASE16 = { [0] = 0, [1] = 1, [2] = 2, [3] = 3, [4] = 4, [5] = 5, [6] = 6, [7] = 7, [8] = 8, [9] = 9, [10] = "a", [11] = "b", [12] = "c", [13] = "d", [14] = "e", [15] = "f" };
 
-function _blah(from, msg)
+function TitanHonorPlus_blah(from, msg)
 	ChatFrame4:AddMessage("|cff"..TitanHonorPlus_base10to16(255)..TitanHonorPlus_base10to16(150)..TitanHonorPlus_base10to16(255).."["..from.."] whispers: "..msg);
 end
 
-function blah()
-	_blah("GM_Martin", "Good evening, how may I be of help?");
-	_blah("GM_Martin", "Your quest item is not registered in our database, I am going to remove it and you will need to obtain a new one.");
-	_blah("Mezron", "LF1m 5man scholo need priest or druid");
-	_blah("GM_Martin", "Is there anything else I can help you with tonight?");
+function TitanHonorPlus_blah2()
+	TitanHonorPlus_blah("GM_Martin", "Good evening, how may I be of help?");
+	TitanHonorPlus_blah("GM_Martin", "Your quest item is not registered in our database, I am going to remove it and you will need to obtain a new one.");
+	TitanHonorPlus_blah("Mezron", "LF1m 5man scholo need priest or druid");
+	TitanHonorPlus_blah("GM_Martin", "Is there anything else I can help you with tonight?");
 end
 
 function TitanHonorPlus_base10to16(n)

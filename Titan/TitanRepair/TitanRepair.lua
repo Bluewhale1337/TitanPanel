@@ -125,7 +125,7 @@ function TitanPanelRepairButton_OnEvent()
 
 	-- register to check the equiped items on next appropriate OnUpdate call
 	if (TitRep_show_debug) then -- this if is not necessary but is here to optimize this part the most possible
-	    tit_debug_bis("Event " .. event .. " TREATED!");
+	    TitanRepair_debug_bis("Event " .. event .. " TREATED!");
 	end
 	Tit_R_PleaseCheckBag[5] = 1;
 	Tit_R_CheckForUpdate = true;
@@ -138,7 +138,7 @@ function TitanPanelRepairButton_OnEvent()
 
 	-- register to check this bag's items on next appropriate OnUpdate call
 	if (TitRep_show_debug) then -- this if is not necessary but is here to optimize this part the most possible
-	    tit_debug_bis("Event " .. event .. " TREATED!");
+	    TitanRepair_debug_bis("Event " .. event .. " TREATED!");
 	end
 
 	Tit_R_PleaseCheckBag[arg1] = 1;
@@ -204,7 +204,7 @@ function TitanPanelRepairButton_OnEvent()
 end
 
 -- A little debug function
-function tit_debug_bis( Message)
+function TitanRepair_debug_bis(Message)
     if (TitRep_show_debug) then
 	DEFAULT_CHAT_FRAME:AddMessage("TiT_Rep: " .. Message, 0.5, 0.3, 1);
     end
@@ -239,10 +239,10 @@ function TitanPanelRepairButton_OnUpdate (Elapsed)
 		Tit_R_DelayTimer = 0;
 
 		if (tocheck ~= 5) then  -- call update inventory function (I've put this test first because there is 5 chances on 6 that it returns true)
-		    tit_debug_bis("Upadate: Checking bag " .. tocheck .. " as requested");
+		    TitanRepair_debug_bis("Upadate: Checking bag " .. tocheck .. " as requested");
 		    TitanRepair_GetInventoryInformation(tocheck);
 		else			-- call update equiped items function
-		    tit_debug_bis("Upadate: Checking equiped items as requested");
+		    TitanRepair_debug_bis("Upadate: Checking equiped items as requested");
 		    TitanRepair_GetEquipedInformation();
 		end
 
@@ -266,7 +266,7 @@ function TitanPanelRepairButton_OnUpdate (Elapsed)
 -- These lines are commented because they're here just for debugging...
 --    if (not Tit_R_CheckForUpdate) then
 	-- if we get here it means there was nothing to update (we've gone through 0 to 5 without hitting a bag to check that would have set Tit_R_CheckForUpdatep to true)
---	tit_debug_bis("***No more \"Please\" to handle, easy mode on");
+--	TitanRepair_debug_bis("***No more \"Please\" to handle, easy mode on");
 --    end
 
 end;
@@ -290,7 +290,7 @@ function TitanRepair_GetMostDamagedItem ()
 
     -- if everything is repaired
     if (EquipedItemsStatus == 1.0 and InventoryItemsStatus == 1.0) then
-	tit_debug_bis("Everything is repaired");
+	TitanRepair_debug_bis("Everything is repaired");
 	return 0;
     end
 
@@ -304,10 +304,10 @@ function TitanRepair_GetMostDamagedItem ()
     --	    So the <= is to avoid that Tit_R_EquipedMinIndex points to nothing (even if it has no concequence right now, it may save hours of debugging some day...)
 
     if ( (InventoryItemsStatus <= EquipedItemsStatus) and (TitanGetVar(TITAN_REPAIR_ID,"ShowInventory") == 1) ) then
-	tit_debug_bis("Inventory is more damaged than equiped items");
+	TitanRepair_debug_bis("Inventory is more damaged than equiped items");
 	return 12;
     else -- if EquipedItemsStatus < InventoryItemsStatus
-	tit_debug_bis("Equiped items are more damaged than inventory");
+	TitanRepair_debug_bis("Equiped items are more damaged than inventory");
 	return Tit_R_EquipedMinIndex;
     end
 
@@ -383,7 +383,7 @@ function TitanRepair_GetInventoryInformation(bag)
 
     REPAIR_INDEX = TitanRepair_GetMostDamagedItem();
 
-    tit_debug_bis("(inv) REPAIR_INDEX=" ..REPAIR_INDEX );
+    TitanRepair_debug_bis("(inv) REPAIR_INDEX=" ..REPAIR_INDEX );
 
     -- Update the button text only if we are not waiting for TitanRepair_GetEquipedInformation()
     --	    else an incorrect value may be displayed till TitanRepair_GetEquipedInformation() is called
@@ -391,7 +391,7 @@ function TitanRepair_GetInventoryInformation(bag)
     if ( (Tit_R_PleaseCheckBag[5] == 0) or Tit_R_WholeScanInProgress ) then
 	TitanPanelButton_UpdateButton(TITAN_REPAIR_ID);
     else
-	tit_debug_bis("Waiting for updating button text");
+	TitanRepair_debug_bis("Waiting for updating button text");
     end
     TitanPanelButton_UpdateTooltip();
     TitanRepairTooltip:Hide();
@@ -431,7 +431,7 @@ function TitanRepair_GetEquipedInformation()
 	    Tit_R_WholeScanInProgress = false;
 	end
 
-	tit_debug_bis("(equip) REPAIR_INDEX=" ..REPAIR_INDEX  .. "  min_index=" .. min_index);
+	TitanRepair_debug_bis("(equip) REPAIR_INDEX=" ..REPAIR_INDEX  .. "  min_index=" .. min_index);
 
 	TitanPanelButton_UpdateButton(TITAN_REPAIR_ID);
 	TitanPanelButton_UpdateTooltip();
@@ -700,7 +700,7 @@ function TitanRepair_ShowInventory()
 	return;
     end
 
-    tit_debug_bis("TitanRepair_ShowInventory has been called !!");
+    TitanRepair_debug_bis("TitanRepair_ShowInventory has been called !!");
     TitanToggleVar(TITAN_REPAIR_ID, "ShowInventory");
 
     if TitanGetVar(TITAN_REPAIR_ID,"ShowInventory") ~= 1 then

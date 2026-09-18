@@ -358,7 +358,7 @@ function TitanLocalizeEN()
 	CUSTOMIZATION_FEATURE_COMING_SOON = "Customization feature coming soon...";
 end
 
-function Localize()
+function TitanLocalize()
 	TitanLocalizeEN();
 	
 	local locale = GetLocale();
@@ -371,6 +371,6 @@ function Localize()
 	end
 end
 
-function LocalizeFrames()
+function TitanLocalizeFrames()
 	-- Put all locale specific UI adjustments here
 end

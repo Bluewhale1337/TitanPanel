@@ -9,19 +9,19 @@ TITAN_PANEL_BUTTON_TYPE_ICON = 2;
 TITAN_PANEL_BUTTON_TYPE_COMBO = 3;
 TITAN_PANEL_BUTTON_TYPE_CUSTOM = 4;
 
-TITAN_STANCESETS_ID = "StanceSets";
+TITAN_STANCESETS_ID = "TitanStanceSets";
 TITAN_STANCESETS_FREQUENCY = 1;
 
-STANCESET_INDEX = 0;
-STANCESET_MAX_STANCES = 5
+TitanStanceSet_INDEX = 0;
+TitanStanceSet_MAX_STANCES = 5
 
 BINDING_HEADER_STANCESETS = "Stance Sets"
 BINDING_NAME_TOGGLESTANCESETSDLG = "Toggle Configuration Pane";
 BINDING_NAME_STANCESETNEXT = "Equip Next Weapon Set";
 
-StanceSetsOptions = {};
+TitanStanceSetsOptions = {};
 
---UIPanelWindows["StanceSetsFrame"] = { area = "left", pushable = 5 }; 
+--UIPanelWindows["TitanStanceSetsFrame"] = { area = "left", pushable = 5 }; 
 
 function TitanOptionSlider_TooltipText(text, value) 
 	return text .. GREEN_FONT_COLOR_CODE .. value .. FONT_COLOR_CODE_CLOSE;
@@ -32,9 +32,9 @@ function TitanPanelStanceSetsButton_OnLoad()
 	-- register plugin
 	this.registry = { 
 		id = TITAN_STANCESETS_ID,
-		menuText = STANCESETS_LOCALE["menu"],
+		menuText = TitanStanceSetS_LOCALE["menu"],
 		buttonTextFunction = "TitanPanelStanceSetsButton_GetButtonText",
-		tooltipTitle = STANCESETS_LOCALE["tooltip"],
+		tooltipTitle = TitanStanceSetS_LOCALE["tooltip"],
 		tooltipTextFunction = "TitanPanelStanceSetsButton_GetTooltipText",
 		frequency = TITAN_STANCESETS_FREQUENCY, 
 		icon = "Interface\\Icons\\Ability_Warrior_ShieldWall",
@@ -50,11 +50,11 @@ end
 
 function TitanPanelStanceSetsButton_OnEvent()
 	if(event == "VARIABLES_LOADED") then
-		if (StanceSetsOptions.StanceSetsLocked == nil) then
-			StanceSetsOptions.StanceSetsLocked = false;
+		if (TitanStanceSetsOptions.TitanStanceSetsLocked == nil) then
+			TitanStanceSetsOptions.TitanStanceSetsLocked = false;
 		end
-		if (StanceSetsOptions.ShowStance == nil) then
-			StanceSetsOptions.ShowStance = true;
+		if (TitanStanceSetsOptions.ShowStance == nil) then
+			TitanStanceSetsOptions.ShowStance = true;
 		end
 	end
 end
@@ -64,18 +64,18 @@ function TitanPanelStanceSetsButton_GetButtonText(id)
 
 	-- supports turning off labels
 	if (TitanGetVar(TITAN_STANCESETS_ID, "ShowLabelText")) then
-		if (StanceSetsOptions.ShowStance) then
-			retstr =  STANCESETS_LOCALE["button"];
+		if (TitanStanceSetsOptions.ShowStance) then
+			retstr =  TitanStanceSetS_LOCALE["button"];
 		else
-			retstr =  STANCESETS_LOCALE["cbutton"];
+			retstr =  TitanStanceSetS_LOCALE["cbutton"];
 		end
 	end
 	
-	if (StanceSetsOptions.ShowStance) then
+	if (TitanStanceSetsOptions.ShowStance) then
 		if (TitanGetVar(TITAN_STANCESETS_ID, "ShowColoredText")) then	
-			retstr = retstr .. TitanUtils_GetGreenText(StanceSets_GetCurrentForm());
+			retstr = retstr .. TitanUtils_GetGreenText(TitanStanceSets_GetCurrentForm());
 		else
-			retstr = retstr .. TitanUtils_GetNormalText(StanceSets_GetCurrentForm());
+			retstr = retstr .. TitanUtils_GetNormalText(TitanStanceSets_GetCurrentForm());
 		end
 	end
 
@@ -91,9 +91,9 @@ function TitanPanelRightClickMenu_PrepareStanceSetsMenu()
 	TitanPanelRightClickMenu_AddTitle(TitanPlugins[TITAN_STANCESETS_ID].menuText);
 	info = {};
 	info.text = ATLAS_OPTIONS_SHOWSTANCE;
-	info.func = StanceSetOptions_ShowStanceToggle;
+	info.func = TitanStanceSetOptions_ShowStanceToggle;
 	info.value = ATLAS_OPTIONS_SHOWSTANCE;
-	info.checked = StanceSetsOptions.ShowStance;
+	info.checked = TitanStanceSetsOptions.ShowStance;
 	UIDropDownMenu_AddButton(info, UIDROPDOWNMENU_MENU_LEVEL);
 
 	info = {};
@@ -107,108 +107,108 @@ function TitanPanelRightClickMenu_PrepareStanceSetsMenu()
 	TitanPanelRightClickMenu_AddCommand(TITAN_PANEL_MENU_HIDE, TITAN_STANCESETS_ID, TITAN_PANEL_MENU_FUNC_HIDE);
 end
 
-function TitalPanelStanceSetsButton_OnClick(button)
+function TitanPanelStanceSetsButton_OnClick(button)
 	if ( button == "LeftButton" ) then
-		StanceSets_Toggle();
+		TitanStanceSets_Toggle();
 	end
 end
 
-function StanceSetOptions_ShowStanceToggle()
-	if(StanceSetsOptions.ShowStance) then
-		StanceSetsOptions.ShowStance = false;
+function TitanStanceSetOptions_ShowStanceToggle()
+	if(TitanStanceSetsOptions.ShowStance) then
+		TitanStanceSetsOptions.ShowStance = false;
 	else
-		StanceSetsOptions.ShowStance = true;
+		TitanStanceSetsOptions.ShowStance = true;
 	end
 end
 
-function StanceSets_StartMoving()
-	if(not StanceSetsOptions.StanceSetsLocked) then
-		StanceSetsFrame:StartMoving();
+function TitanStanceSets_StartMoving()
+	if(not TitanStanceSetsOptions.TitanStanceSetsLocked) then
+		TitanStanceSetsFrame:StartMoving();
 	end
 end
 
-function StanceSets_ToggleLock()
-	if(StanceSetsOptions.StanceSetsLocked) then
-		StanceSetsOptions.StanceSetsLocked = false;
-		StanceSets_UpdateLock();
+function TitanStanceSets_ToggleLock()
+	if(TitanStanceSetsOptions.TitanStanceSetsLocked) then
+		TitanStanceSetsOptions.TitanStanceSetsLocked = false;
+		TitanStanceSets_UpdateLock();
 	else
-		StanceSetsOptions.StanceSetsLocked = true;
-		StanceSets_UpdateLock();
+		TitanStanceSetsOptions.TitanStanceSetsLocked = true;
+		TitanStanceSets_UpdateLock();
 	end
 end
 
-function StanceSets_UpdateLock()
-	if(StanceSetsOptions.StanceSetsLocked) then
-		StanceSetsLockNorm:SetTexture("Interface\\AddOns\\Titan\\TitanStanceSets\\Images\\LockButton-Locked-Up");
-		StanceSetsLockPush:SetTexture("Interface\\AddOns\\Titan\\TitanStanceSets\\Images\\LockButton-Locked-Down");
+function TitanStanceSets_UpdateLock()
+	if(TitanStanceSetsOptions.TitanStanceSetsLocked) then
+		TitanStanceSetsLockNorm:SetTexture("Interface\\AddOns\\Titan\\TitanStanceSets\\Images\\LockButton-Locked-Up");
+		TitanStanceSetsLockPush:SetTexture("Interface\\AddOns\\Titan\\TitanStanceSets\\Images\\LockButton-Locked-Down");
 	else
-		StanceSetsLockNorm:SetTexture("Interface\\AddOns\\Titan\\TitanStanceSets\\Images\\LockButton-Unlocked-Up");
-		StanceSetsLockPush:SetTexture("Interface\\AddOns\\Titan\\TitanStanceSets\\Images\\LockButton-Unlocked-Down");
+		TitanStanceSetsLockNorm:SetTexture("Interface\\AddOns\\Titan\\TitanStanceSets\\Images\\LockButton-Unlocked-Up");
+		TitanStanceSetsLockPush:SetTexture("Interface\\AddOns\\Titan\\TitanStanceSets\\Images\\LockButton-Unlocked-Down");
 	end
 end
 
-function StanceSets_OnLoad()
+function TitanStanceSets_OnLoad()
 	this:RegisterEvent("UPDATE_BONUS_ACTIONBAR");
 	this:RegisterEvent("SPELLS_CHANGED");
 	this:RegisterEvent("VARIABLES_LOADED");
 	
-	tinsert(UISpecialFrames, "StanceSetsFrame");
-	UIPanelWindows["StanceSetsFrame"] = nil;
-	StanceSetsFrame:RegisterForDrag("LeftButton");
-	SlashCmdList["STANCESETS"] = StanceSets_SlashCmd;
-	SLASH_STANCESETS1 = "/stancesets";
+	tinsert(UISpecialFrames, "TitanStanceSetsFrame");
+	UIPanelWindows["TitanStanceSetsFrame"] = nil;
+	TitanStanceSetsFrame:RegisterForDrag("LeftButton");
+	SlashCmdList["TitanStanceSetS"] = TitanStanceSets_SlashCmd;
+	SLASH_STANCESETS1 = "/TitanStanceSets";
 	
-	StanceSets = { };
+	TitanStanceSets = { };
 end
 
-function StanceSets_OnShow()
-	return StanceSets_UpdateAllStances();	
+function TitanStanceSets_OnShow()
+	return TitanStanceSets_UpdateAllStances();	
 end
 
-function StanceSets_OnEvent(event, arg1)
+function TitanStanceSets_OnEvent(event, arg1)
 	if event == "UPDATE_BONUS_ACTIONBAR" then
-		return StanceSets_FormChanged();
+		return TitanStanceSets_FormChanged();
 	elseif event == "SPELLS_CHANGED" then 
-		return StanceSets_SpellsChanged();
+		return TitanStanceSets_SpellsChanged();
 	elseif event == "VARIABLES_LOADED" then
-		StanceSets_UpdateLock();
+		TitanStanceSets_UpdateLock();
 	end
 end
 
-function StanceSets_SlashCmd(cmd)
+function TitanStanceSets_SlashCmd(cmd)
 	if cmd and cmd == "next" then
-		return StanceSets_Next();
+		return TitanStanceSets_Next();
 	end
 	
-	return StanceSets_Toggle();
+	return TitanStanceSets_Toggle();
 end
 
-function StanceSets_Toggle()
-	if StanceSetsFrame:IsVisible() then
-		HideUIPanel(StanceSetsFrame);
+function TitanStanceSets_Toggle()
+	if TitanStanceSetsFrame:IsVisible() then
+		HideUIPanel(TitanStanceSetsFrame);
 	else
-		ShowUIPanel(StanceSetsFrame);
+		ShowUIPanel(TitanStanceSetsFrame);
 	end
 end
 
-function StanceSets_SpellsChanged()
+function TitanStanceSets_SpellsChanged()
 	-- Spells have changed, this may mean that we've got a new shapeshift form
-	if StanceSetsFrame:IsVisible() then
-		return StanceSets_UpdateAllStances();
+	if TitanStanceSetsFrame:IsVisible() then
+		return TitanStanceSets_UpdateAllStances();
 	end
 end
 
-function StanceSet_SetButtonTextureAndName(suffix,texture,itemName)
-	local btn = getglobal("StanceSetsFrameSet"..suffix);
+function TitanStanceSet_SetButtonTextureAndName(suffix,texture,itemName)
+	local btn = getglobal("TitanStanceSetsFrameSet"..suffix);
 	if btn then
 		SetItemButtonTexture(btn, texture);
 		btn.itemName = itemName;
 	end
 end
 
-function StanceSet_FindAndSetButtonTexture(suffix, itemName)
+function TitanStanceSet_FindAndSetButtonTexture(suffix, itemName)
 	if itemName and itemName ~= "" then
-		local bag, slot = WeaponQuickSwap_FindItem(itemName);
+		local bag, slot = TitanWeaponQuickSwap_FindItem(itemName);
 		if bag and slot then
 			local texture;
 			if bag == -1 then
@@ -216,24 +216,24 @@ function StanceSet_FindAndSetButtonTexture(suffix, itemName)
 			else
 				texture = GetContainerItemInfo(bag, slot);
 			end
-			StanceSet_SetButtonTextureAndName(suffix, texture, itemName);
+			TitanStanceSet_SetButtonTextureAndName(suffix, texture, itemName);
 		else
 			-- if not found, just use a generic icon
-			StanceSet_SetButtonTextureAndName(suffix, "Interface\\Icons\\INV_Misc_Gift_01", itemName);
+			TitanStanceSet_SetButtonTextureAndName(suffix, "Interface\\Icons\\INV_Misc_Gift_01", itemName);
 		end
 	else
 		-- no item name, no icon
-		StanceSet_SetButtonTextureAndName(suffix, nil, itemName);
+		TitanStanceSet_SetButtonTextureAndName(suffix, nil, itemName);
 	end
 end
 
-function StanceSets_UpdateAllStances()
-	local allstances = StanceSets_GetAllForms();
+function TitanStanceSets_UpdateAllStances()
+	local allstances = TitanStanceSets_GetAllForms();
 	
-	for i=1,STANCESET_MAX_STANCES do
+	for i=1,TitanStanceSet_MAX_STANCES do
 		local stanceName = allstances[i];
-		local frameStance = getglobal("StanceSetsFrameSet"..i);
-		local frameLabel = getglobal("StanceSetsFrameSet"..i.."Title");
+		local frameStance = getglobal("TitanStanceSetsFrameSet"..i);
+		local frameLabel = getglobal("TitanStanceSetsFrameSet"..i.."Title");
 		
 		if frameStance then
 			local chkForceFirst = getglobal(frameStance:GetName().."ForceFirst");
@@ -246,28 +246,28 @@ function StanceSets_UpdateAllStances()
 				
 				local playerName = UnitName("player");
 				local setName = playerName.."_"..stanceName;
-				local stanceSet = StanceSets[setName];
+				local TitanStanceSet = TitanStanceSets[setName];
 				
-				if StanceSets[setName.."_ForceFirst"] then
+				if TitanStanceSets[setName.."_ForceFirst"] then
 					chkForceFirst:SetChecked(1);
 				else
 					chkForceFirst:SetChecked(nil);
 				end
 				
-				if stanceSet then
-				  StanceSet_FindAndSetButtonTexture(i.."MainHand1", stanceSet[1]);
-				  StanceSet_FindAndSetButtonTexture(i.."OffHand1", stanceSet[2]);
-				  StanceSet_FindAndSetButtonTexture(i.."MainHand2", stanceSet[3]);
-				  StanceSet_FindAndSetButtonTexture(i.."OffHand2", stanceSet[4]);
-				  StanceSet_FindAndSetButtonTexture(i.."MainHand3", stanceSet[5]);
-				  StanceSet_FindAndSetButtonTexture(i.."OffHand3", stanceSet[6]);
+				if TitanStanceSet then
+				  TitanStanceSet_FindAndSetButtonTexture(i.."MainHand1", TitanStanceSet[1]);
+				  TitanStanceSet_FindAndSetButtonTexture(i.."OffHand1", TitanStanceSet[2]);
+				  TitanStanceSet_FindAndSetButtonTexture(i.."MainHand2", TitanStanceSet[3]);
+				  TitanStanceSet_FindAndSetButtonTexture(i.."OffHand2", TitanStanceSet[4]);
+				  TitanStanceSet_FindAndSetButtonTexture(i.."MainHand3", TitanStanceSet[5]);
+				  TitanStanceSet_FindAndSetButtonTexture(i.."OffHand3", TitanStanceSet[6]);
 				else
-					StanceSet_SetButtonTextureAndName(i.."MainHand1", nil, nil);
-					StanceSet_SetButtonTextureAndName(i.."OffHand1", nil, nil);
-					StanceSet_SetButtonTextureAndName(i.."MainHand2", nil, nil);
-					StanceSet_SetButtonTextureAndName(i.."OffHand2", nil, nil);
-					StanceSet_SetButtonTextureAndName(i.."MainHand3", nil, nil);
-					StanceSet_SetButtonTextureAndName(i.."OffHand3", nil, nil);
+					TitanStanceSet_SetButtonTextureAndName(i.."MainHand1", nil, nil);
+					TitanStanceSet_SetButtonTextureAndName(i.."OffHand1", nil, nil);
+					TitanStanceSet_SetButtonTextureAndName(i.."MainHand2", nil, nil);
+					TitanStanceSet_SetButtonTextureAndName(i.."OffHand2", nil, nil);
+					TitanStanceSet_SetButtonTextureAndName(i.."MainHand3", nil, nil);
+					TitanStanceSet_SetButtonTextureAndName(i.."OffHand3", nil, nil);
 				end
 			else				
 				frameStance:Hide();
@@ -276,20 +276,20 @@ function StanceSets_UpdateAllStances()
 	end  -- for i 1,MAX
 end
 
-function StanceSets_GetCurrentStanceSet()
-	if not StanceSets then return end
+function TitanStanceSets_GetCurrentStanceSet()
+	if not TitanStanceSets then return end
 
-	local currentForm = StanceSets_GetCurrentForm();
+	local currentForm = TitanStanceSets_GetCurrentForm();
 	local playerName = UnitName("player");
 	
 	if not playerName then return; end  -- player name might not be defined if not logged yet
 
 	local setName = playerName.."_"..currentForm;
-	return StanceSets[setName], setName;
+	return TitanStanceSets[setName], setName;
 end
 
-function StanceSets_Next()
-	local playerFormSet = StanceSets_GetCurrentStanceSet();
+function TitanStanceSets_Next()
+	local playerFormSet = TitanStanceSets_GetCurrentStanceSet();
 	if playerFormSet then
 		for i = 1,6 do
 			if not playerFormSet[i] and playerFormSet[i+1] then
@@ -297,29 +297,29 @@ function StanceSets_Next()
 			end
 		end
 						
-		return WeaponSwap(unpack(playerFormSet));
+		return TitanWeaponSwap(unpack(playerFormSet));
 	end
 end
 
-function StanceSets_FormChanged()
-	local playerFormSet, setName = StanceSets_GetCurrentStanceSet();
+function TitanStanceSets_FormChanged()
+	local playerFormSet, setName = TitanStanceSets_GetCurrentStanceSet();
 	if playerFormSet then
-		if StanceSets[setName.."_ForceFirst"] then
+		if TitanStanceSets[setName.."_ForceFirst"] then
 			-- must have at least one thing to do a swap
 			if playerFormSet[1] or playerFormSet[2] then
-				return WeaponSwap(playerFormSet[1], playerFormSet[2]);
+				return TitanWeaponSwap(playerFormSet[1], playerFormSet[2]);
 			end
 		elseif table.getn(playerFormSet) > 0 then
 			-- If not forcing a set, only swap if we don't already a known set currently engaged
-			local matchingsetidx = WeaponQuickSwap_FindCurrentSetIndex(16, 17, 1, playerFormSet);
+			local matchingsetidx = TitanWeaponQuickSwap_FindCurrentSetIndex(16, 17, 1, playerFormSet);
 			if not matchingsetidx then
-				return WeaponSwap(unpack(playerFormSet));
+				return TitanWeaponSwap(unpack(playerFormSet));
 			end
 		end
 	end
 end
 
-function StanceSets_GetCurrentForm()
+function TitanStanceSets_GetCurrentForm()
 	for i=1,GetNumShapeshiftForms(),1 do
 		local _, name, isActive = GetShapeshiftFormInfo(i);
 		if isActive then
@@ -330,7 +330,7 @@ function StanceSets_GetCurrentForm()
 	return "Default";
 end
 
-function StanceSets_GetAllForms()
+function TitanStanceSets_GetAllForms()
 	local retVal = { };
 	table.insert(retVal, "Default");
 	for i=1,GetNumShapeshiftForms() do
@@ -341,11 +341,11 @@ function StanceSets_GetAllForms()
 	return retVal;
 end
 
-function StanceSetSlot_OnEnter()
+function TitanStanceSetSlot_OnEnter()
 	if this.itemName and this.itemName ~= "" then
 		GameTooltip:SetOwner(this, "ANCHOR_RIGHT");
 		
-		local bag,slot = WeaponQuickSwap_FindItem(this.itemName);
+		local bag,slot = TitanWeaponQuickSwap_FindItem(this.itemName);
 		if bag and slot then
 			if bag == -1 then
 				GameTooltip:SetInventoryItem("player", slot);
@@ -360,7 +360,7 @@ function StanceSetSlot_OnEnter()
 	end
 end
 
-function StanceSetSlot_IDToSlotID(id)
+function TitanStanceSetSlot_IDToSlotID(id)
 	if id == 1 or id == 3 or id == 5 then
 		return 16;
 	else
@@ -368,20 +368,20 @@ function StanceSetSlot_IDToSlotID(id)
 	end
 end
 
-function StanceSetSlot_OnDragStart()
+function TitanStanceSetSlot_OnDragStart()
 	local frmParent = this:GetParent();
 	local playerName = UnitName("player");
 	local setName = playerName.."_"..frmParent.StanceName;
 	
-	local stanceSet = StanceSets[setName];
-	if stanceSet then
-		stanceSet[this:GetID()] = nil;
+	local TitanStanceSet = TitanStanceSets[setName];
+	if TitanStanceSet then
+		TitanStanceSet[this:GetID()] = nil;
 		ResetCursor();
-		StanceSets_UpdateAllStances();
+		TitanStanceSets_UpdateAllStances();
 	end
 end
 
-function StanceSetSlot_TakeItemOffCursor(srcBag, srcSlot)
+function TitanStanceSetSlot_TakeItemOffCursor(srcBag, srcSlot)
 	if srcBag == -1 then
 		PickupInventoryItem(srcSlot);
 	else
@@ -389,75 +389,75 @@ function StanceSetSlot_TakeItemOffCursor(srcBag, srcSlot)
 	end
 end
 
-function StanceSetSlot_OnReceiveDrag()
-	StanceSetSlot_OnClick("LeftButton");
+function TitanStanceSetSlot_OnReceiveDrag()
+	TitanStanceSetSlot_OnClick("LeftButton");
 end
 
-function StanceSetSlot_OnClick(arg1)
-	local slotID = StanceSetSlot_IDToSlotID(this:GetID());
+function TitanStanceSetSlot_OnClick(arg1)
+	local slotID = TitanStanceSetSlot_IDToSlotID(this:GetID());
 	
 	arg1 = arg1 or "";
 	if arg1 == "LeftButton" then
-		if CursorHasItem() and StanceSets_PickedupItem then
-			local itemName = WeaponQuickSwap_GetItemName(StanceSets_PickedupItem.bag,
-				StanceSets_PickedupItem.slot);
+		if CursorHasItem() and TitanStanceSets_PickedupItem then
+			local itemName = TitanWeaponQuickSwap_GetItemName(TitanStanceSets_PickedupItem.bag,
+				TitanStanceSets_PickedupItem.slot);
 				
 			if CursorCanGoInSlot(slotID) then
 				local frmParent = this:GetParent();
 				local playerName = UnitName("player");
 				local setName = playerName.."_"..frmParent.StanceName;
 		
-				local stanceSet = StanceSets[setName];
-				if not stanceSet then stanceSet = {}; end
-				stanceSet[this:GetID()] = itemName;
-				StanceSets[setName] = stanceSet;
+				local TitanStanceSet = TitanStanceSets[setName];
+				if not TitanStanceSet then TitanStanceSet = {}; end
+				TitanStanceSet[this:GetID()] = itemName;
+				TitanStanceSets[setName] = TitanStanceSet;
 					
-				StanceSets_UpdateAllStances();
+				TitanStanceSets_UpdateAllStances();
 			else
 				Print(itemName.." can not go in that slot!");
 			end
 	
 			ResetCursor();
-			StanceSetSlot_TakeItemOffCursor(StanceSets_PickedupItem.bag,StanceSets_PickedupItem.slot);
+			TitanStanceSetSlot_TakeItemOffCursor(TitanStanceSets_PickedupItem.bag,TitanStanceSets_PickedupItem.slot);
 		end  -- if has item and we know where it came from
 
-		StanceSets_PickedupItem = nil;	
+		TitanStanceSets_PickedupItem = nil;	
 	end  -- if left button
 end
 
-local StanceSets_Save_PickupContainerItem = PickupContainerItem;
+local TitanStanceSets_Save_PickupContainerItem = PickupContainerItem;
 PickupContainerItem = function (bag,slot)
-	StanceSets_PickedupItem = { };
-	StanceSets_PickedupItem.bag = bag;
-	StanceSets_PickedupItem.slot = slot;
-	return StanceSets_Save_PickupContainerItem(bag,slot);
+	TitanStanceSets_PickedupItem = { };
+	TitanStanceSets_PickedupItem.bag = bag;
+	TitanStanceSets_PickedupItem.slot = slot;
+	return TitanStanceSets_Save_PickupContainerItem(bag,slot);
 end
 
-local StanceSets_Save_PickupInventoryItem = PickupInventoryItem;
+local TitanStanceSets_Save_PickupInventoryItem = PickupInventoryItem;
 PickupInventoryItem = function (slot)
-	StanceSets_PickedupItem = { };
-	StanceSets_PickedupItem.bag = -1;
-	StanceSets_PickedupItem.slot = slot;
-	return StanceSets_Save_PickupInventoryItem(slot);
+	TitanStanceSets_PickedupItem = { };
+	TitanStanceSets_PickedupItem.bag = -1;
+	TitanStanceSets_PickedupItem.slot = slot;
+	return TitanStanceSets_Save_PickupInventoryItem(slot);
 end
 
-function StanceSetsForceCheck_OnClick()
+function TitanStanceSetsForceCheck_OnClick()
 	local frmParent = this:GetParent();
 	local playerName = UnitName("player");
 	local setName = playerName.."_"..frmParent.StanceName.."_ForceFirst";
 	
-	if not StanceSets then StanceSets = { }; end
+	if not TitanStanceSets then TitanStanceSets = { }; end
 	
 	if (this:GetChecked()) then
-		StanceSets[setName] = true;
+		TitanStanceSets[setName] = true;
 		PlaySound("igMainMenuOptionCheckBoxOff");
 	else
-		StanceSets[setName] = nil;
+		TitanStanceSets[setName] = nil;
 		PlaySound("igMainMenuOptionCheckBoxOn");
 	end
 end
 
-function DebugReport(msg, color, bSecondChatWindow)
+function TitanStanceSets_DebugReport(msg, color, bSecondChatWindow)
 	local r = 0.50;
 	local g = 0.50;
 	local b = 1.00;
