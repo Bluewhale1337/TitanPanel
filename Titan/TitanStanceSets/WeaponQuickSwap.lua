@@ -12,18 +12,34 @@ local TitanWeaponSwap_IsSwapping = nil;
 --
 -- "Exported" functions for the user
 --
-function TitanMageWeaponSwap(...)
-	-- insert them backwards!  off, main like a stack
-  table.insert(arg, 1, 18);
-  table.insert(arg, 1, 16);
-	return TitanWeaponQuickSwap_WeaponSwapCommon(arg);  
+function TitanMageWeaponSwap(a1, a2, a3, a4, a5)
+	local t = TitanUtils_GetTable()
+	t[1] = 18
+	t[2] = 16
+	if a1 then table.insert(t, a1) end
+	if a2 then table.insert(t, a2) end
+	if a3 then table.insert(t, a3) end
+	if a4 then table.insert(t, a4) end
+	if a5 then table.insert(t, a5) end
+	
+	local result = TitanWeaponQuickSwap_WeaponSwapCommon(t)
+	TitanUtils_ReleaseTable(t)
+	return result
 end
 
-function TitanWeaponSwap(...)
-	-- insert them backwards!  off, main like a stack
-	table.insert(arg, 1, 17);
-  table.insert(arg, 1, 16);
-	return TitanWeaponQuickSwap_WeaponSwapCommon(arg);  	
+function TitanWeaponSwap(a1, a2, a3, a4, a5)
+	local t = TitanUtils_GetTable()
+	t[1] = 17
+	t[2] = 16
+	if a1 then table.insert(t, a1) end
+	if a2 then table.insert(t, a2) end
+	if a3 then table.insert(t, a3) end
+	if a4 then table.insert(t, a4) end
+	if a5 then table.insert(t, a5) end
+	
+	local result = TitanWeaponQuickSwap_WeaponSwapCommon(t)
+	TitanUtils_ReleaseTable(t)
+	return result
 end
 
 --
@@ -44,22 +60,28 @@ function TitanWeaponQuickSwap_OnLoad()
   --this:RegisterEvent("UNIT_MODEL_CHANGED");
 end
 
-function TitanWeaponQuickSwap_OnEvent(...)
-  if (arg[1] == "ITEM_LOCK_CHANGED") and not arg[2] then
+function TitanWeaponQuickSwap_OnEvent(event, arg1)
+  if (event == "ITEM_LOCK_CHANGED") and not arg1 then
 		return TitanWeaponQuickSwap_ExecuteSwapIteration();  	
   end
 end
 
 local function TitanSwaplist_push(list, sb, si, db, di)
-  list = { next = list, sb = sb, si = si, db = db, di = di };
-  return list;
+  local t = TitanUtils_GetTable()
+  t.next = list
+  t.sb = sb
+  t.si = si
+  t.db = db
+  t.di = di
+  return t;
 end
 
 local function TitanSwaplist_popfirst(list)
   if not list then return; end
 
-  list = list.next;
-  return list;
+  local nextList = list.next;
+  TitanUtils_ReleaseTable(list)
+  return nextList;
 end
 
 function TitanWeaponQuickSwap_ItemIsLocked(bag,slot)
