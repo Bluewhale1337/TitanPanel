@@ -844,3 +844,23 @@ function TitanPanel_ToggleDropDownMenu(level, value, dropDownFrame, anchorName, 
 	end
 end
 
+--------------------------------------------------------------
+-- Table Pooling for Performance (Reduces Garbage Collection)
+--------------------------------------------------------------
+local TitanPool = {}
+
+function TitanUtils_GetTable()
+	local t = table.remove(TitanPool)
+	if not t then
+		t = {}
+	end
+	return t
+end
+
+function TitanUtils_ReleaseTable(t)
+	if type(t) ~= "table" then return end
+	for k in pairs(t) do
+		t[k] = nil
+	end
+	table.insert(TitanPool, t)
+end
