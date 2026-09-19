@@ -45,7 +45,28 @@ TITAN_PANEL_SAVED_VARIABLES = {
 	VersionShown = 1,
 	ToolTipsShown = 1,
 	DisableFont = TITAN_NIL,
-	CastingBar = 1
+	CastingBar = 1,
+	TexturePath = "Interface\\AddOns\\Titan\\Artwork\\"
+};
+
+TitanSkins = {
+	{ name = "Christmas", path = "Interface\\AddOns\\Titan\\Artwork\\Custom\\Christmas Skin\\"},
+	{ name = "Crusader", path = "Interface\\AddOns\\Titan\\Artwork\\Custom\\Crusader Skin\\"},
+	{ name = "Cursed Orange", path = "Interface\\AddOns\\Titan\\Artwork\\Custom\\Cursed Orange Skin\\"},
+	{ name = "Dark Wood", path = "Interface\\AddOns\\Titan\\Artwork\\Custom\\Dark Wood Skin\\"},
+	{ name = "Deep Cave", path = "Interface\\AddOns\\Titan\\Artwork\\Custom\\Deep Cave Skin\\"},
+	{ name = "Elfwood", path = "Interface\\AddOns\\Titan\\Artwork\\Custom\\Elfwood Skin\\"},
+	{ name = "Engineer", path = "Interface\\AddOns\\Titan\\Artwork\\Custom\\Engineer Skin\\"},
+	{ name = "Frozen Metal", path = "Interface\\AddOns\\Titan\\Artwork\\Custom\\Frozen Metal Skin\\"},
+	{ name = "Graphic", path = "Interface\\AddOns\\Titan\\Artwork\\Custom\\Graphic Skin\\"},
+	{ name = "Graveyard", path = "Interface\\AddOns\\Titan\\Artwork\\Custom\\Graveyard Skin\\"},
+	{ name = "Hidden Leaf", path = "Interface\\AddOns\\Titan\\Artwork\\Custom\\Hidden Leaf Skin\\"},
+	{ name = "Holy Warrior", path = "Interface\\AddOns\\Titan\\Artwork\\Custom\\Holy Warrior Skin\\"},
+	{ name = "Nightlife", path = "Interface\\AddOns\\Titan\\Artwork\\Custom\\Nightlife Skin\\"},
+	{ name = "Orgrimmar", path = "Interface\\AddOns\\Titan\\Artwork\\Custom\\Orgrimmar Skin\\"},
+	{ name = "Plate", path = "Interface\\AddOns\\Titan\\Artwork\\Custom\\Plate Skin\\"},
+	{ name = "Tribal", path = "Interface\\AddOns\\Titan\\Artwork\\Custom\\Tribal Skin\\"},
+	{ name = "X-Perl", path = "Interface\\AddOns\\Titan\\Artwork\\Custom\\X-Perl\\"},
 };
 
 function TitanPanelBarButton_OnLoad()
@@ -540,12 +561,12 @@ function TitanPanel_SetTexture(frame, position)
 	if frame == "TitanPanelBarButton" then
 		local pos = TitanUtils_Ternary(position == TITAN_PANEL_PLACE_TOP, "Top", "Bottom");
 		for i = 0, 11 do
-			getglobal("TitanPanelBackground"..i):SetTexture(TITAN_ARTWORK_PATH.."TitanPanelBackground"..pos..math.mod(i, 2));
+			getglobal("TitanPanelBackground"..i):SetTexture(TitanPanelGetVar("TexturePath").."TitanPanelBackground"..pos..math.mod(i, 2));
 		end
 		for i = 12, 22 do
 			if barnumber == 2 then
 				TitanPanelBarButtonHider:SetHeight(48);
-				getglobal("TitanPanelBackground"..i):SetTexture(TITAN_ARTWORK_PATH.."TitanPanelBackground"..pos..math.mod(i, 2));
+				getglobal("TitanPanelBackground"..i):SetTexture(TitanPanelGetVar("TexturePath").."TitanPanelBackground"..pos..math.mod(i, 2));
 			else
 				TitanPanelBarButtonHider:SetHeight(24);
 				getglobal("TitanPanelBackground"..i):SetTexture();
@@ -554,12 +575,12 @@ function TitanPanel_SetTexture(frame, position)
 	else
 		local pos = TitanUtils_Ternary(position == TITAN_PANEL_PLACE_BOTTOM, "Top", "Bottom");
 		for i = 0, 11 do
-			getglobal("TitanPanelBackgroundAux"..i):SetTexture(TITAN_ARTWORK_PATH.."TitanPanelBackground".."Bottom"..math.mod(i, 2));
+			getglobal("TitanPanelBackgroundAux"..i):SetTexture(TitanPanelGetVar("TexturePath").."TitanPanelBackground".."Bottom"..math.mod(i, 2));
 		end
 		for i = 12, 22 do
 			if barnumber == 2 then
 				TitanPanelAuxBarButtonHider:SetHeight(48);
-				getglobal("TitanPanelBackgroundAux"..i):SetTexture(TITAN_ARTWORK_PATH.."TitanPanelBackground".."Bottom"..math.mod(i, 2));
+				getglobal("TitanPanelBackgroundAux"..i):SetTexture(TitanPanelGetVar("TexturePath").."TitanPanelBackground".."Bottom"..math.mod(i, 2));
 			else
 				TitanPanelAuxBarButtonHider:SetHeight(24);
 				getglobal("TitanPanelBackgroundAux"..i):SetTexture();
@@ -999,6 +1020,9 @@ function TitanPanelRightClickMenu_PrepareBarMenu()
 		TitanPanel_BuildOtherPluginsMenu();
 		TitanPanel_OptionsMenu();
 		TitanPanel_LoadServerSettingsMenu();
+		if ( UIDROPDOWNMENU_MENU_VALUE == "Skins" or UIDROPDOWNMENU_MENU_VALUE == "SkinsAux" ) then
+			TitanPanel_SkinsMenu();
+		end
 		return;
 	end
 	
@@ -1047,7 +1071,21 @@ function TitanPanel_MainMenu()
 		UIDropDownMenu_AddButton(info);
 	end
 
-	TitanPanelRightClickMenu_AddSpacer();	
+	TitanPanelRightClickMenu_AddSpacer();
+
+	if frame == "TitanPanelBarButton" then
+		info = {};
+		info.text = "Skins";
+		info.value = "Skins";
+		info.hasArrow = 1;
+		UIDropDownMenu_AddButton(info);
+	else
+		info = {};
+		info.text = "Skins";
+		info.value = "SkinsAux";
+		info.hasArrow = 1;
+		UIDropDownMenu_AddButton(info);
+	end	
 
 	if frame == "TitanPanelBarButton" then
 		info = {};
@@ -1183,6 +1221,35 @@ function TitanPanel_OptionsMenu()
 		info = {};
 		info.text = TITAN_PANEL_MENU_RESET;
 		info.func = TitanPanel_ResetBar;
+		UIDropDownMenu_AddButton(info, UIDROPDOWNMENU_MENU_LEVEL);
+	end
+end
+
+function TitanPanel_SetSkin(path)
+	TitanPanelSetVar("TexturePath", path);
+	TitanPanel_SetTexture("TitanPanelBarButton", TITAN_PANEL_PLACE_TOP);
+	TitanPanel_SetTexture("TitanPanelAuxBarButton", TITAN_PANEL_PLACE_BOTTOM);
+end
+
+function TitanPanel_SkinMenu_SetSkin()
+	TitanPanel_SetSkin(this.value);
+end
+
+function TitanPanel_SkinsMenu()
+	local info = {};
+
+	info.text = "Titan Default";
+	info.value = "Interface\\AddOns\\Titan\\Artwork\\";
+	info.func = TitanPanel_SkinMenu_SetSkin;
+	info.checked = (TitanPanelGetVar("TexturePath") == info.value);
+	UIDropDownMenu_AddButton(info, UIDROPDOWNMENU_MENU_LEVEL);
+
+	for _, v in pairs(TitanSkins) do
+		info = {};
+		info.text = v.name;
+		info.value = v.path;
+		info.func = TitanPanel_SkinMenu_SetSkin;
+		info.checked = (TitanPanelGetVar("TexturePath") == v.path);
 		UIDropDownMenu_AddButton(info, UIDROPDOWNMENU_MENU_LEVEL);
 	end
 end
