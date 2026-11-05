@@ -65,6 +65,7 @@ TitanSkins = {
 	{ name = "Nightlife", path = "Interface\\AddOns\\Titan\\Artwork\\Custom\\Nightlife Skin\\"},
 	{ name = "Orgrimmar", path = "Interface\\AddOns\\Titan\\Artwork\\Custom\\Orgrimmar Skin\\"},
 	{ name = "Plate", path = "Interface\\AddOns\\Titan\\Artwork\\Custom\\Plate Skin\\"},
+	{ name = "Transparent", path = "None"},
 	{ name = "Tribal", path = "Interface\\AddOns\\Titan\\Artwork\\Custom\\Tribal Skin\\"},
 	{ name = "X-Perl", path = "Interface\\AddOns\\Titan\\Artwork\\Custom\\X-Perl\\"},
 };
@@ -557,16 +558,26 @@ end
 function TitanPanel_SetTexture(frame, position)
 	local frName = getglobal(frame);
 	local barnumber = TitanUtils_GetDoubleBar(TitanPanelGetVar("BothBars"), position);
+	local texturePath = TitanPanelGetVar("TexturePath");
+	local hasTexture = (texturePath and texturePath ~= "None" and texturePath ~= "");
 	
 	if frame == "TitanPanelBarButton" then
 		local pos = TitanUtils_Ternary(position == TITAN_PANEL_PLACE_TOP, "Top", "Bottom");
 		for i = 0, 11 do
-			getglobal("TitanPanelBackground"..i):SetTexture(TitanPanelGetVar("TexturePath").."TitanPanelBackground"..pos..math.mod(i, 2));
+			if hasTexture then
+				getglobal("TitanPanelBackground"..i):SetTexture(texturePath.."TitanPanelBackground"..pos..math.mod(i, 2));
+			else
+				getglobal("TitanPanelBackground"..i):SetTexture();
+			end
 		end
 		for i = 12, 22 do
 			if barnumber == 2 then
 				TitanPanelBarButtonHider:SetHeight(48);
-				getglobal("TitanPanelBackground"..i):SetTexture(TitanPanelGetVar("TexturePath").."TitanPanelBackground"..pos..math.mod(i, 2));
+				if hasTexture then
+					getglobal("TitanPanelBackground"..i):SetTexture(texturePath.."TitanPanelBackground"..pos..math.mod(i, 2));
+				else
+					getglobal("TitanPanelBackground"..i):SetTexture();
+				end
 			else
 				TitanPanelBarButtonHider:SetHeight(24);
 				getglobal("TitanPanelBackground"..i):SetTexture();
@@ -575,12 +586,20 @@ function TitanPanel_SetTexture(frame, position)
 	else
 		local pos = TitanUtils_Ternary(position == TITAN_PANEL_PLACE_BOTTOM, "Top", "Bottom");
 		for i = 0, 11 do
-			getglobal("TitanPanelBackgroundAux"..i):SetTexture(TitanPanelGetVar("TexturePath").."TitanPanelBackground".."Bottom"..math.mod(i, 2));
+			if hasTexture then
+				getglobal("TitanPanelBackgroundAux"..i):SetTexture(texturePath.."TitanPanelBackground".."Bottom"..math.mod(i, 2));
+			else
+				getglobal("TitanPanelBackgroundAux"..i):SetTexture();
+			end
 		end
 		for i = 12, 22 do
 			if barnumber == 2 then
 				TitanPanelAuxBarButtonHider:SetHeight(48);
-				getglobal("TitanPanelBackgroundAux"..i):SetTexture(TitanPanelGetVar("TexturePath").."TitanPanelBackground".."Bottom"..math.mod(i, 2));
+				if hasTexture then
+					getglobal("TitanPanelBackgroundAux"..i):SetTexture(texturePath.."TitanPanelBackground".."Bottom"..math.mod(i, 2));
+				else
+					getglobal("TitanPanelBackgroundAux"..i):SetTexture();
+				end
 			else
 				TitanPanelAuxBarButtonHider:SetHeight(24);
 				getglobal("TitanPanelBackgroundAux"..i):SetTexture();
@@ -1227,7 +1246,7 @@ end
 
 function TitanPanel_SetSkin(path)
 	TitanPanelSetVar("TexturePath", path);
-	TitanPanel_SetTexture("TitanPanelBarButton", TITAN_PANEL_PLACE_TOP);
+	TitanPanel_SetTexture("TitanPanelBarButton", TitanPanelGetVar("Position"));
 	TitanPanel_SetTexture("TitanPanelAuxBarButton", TITAN_PANEL_PLACE_BOTTOM);
 end
 

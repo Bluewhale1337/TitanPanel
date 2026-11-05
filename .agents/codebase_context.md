@@ -65,6 +65,13 @@ A typical plugin defines:
 
 ---
 
+## Skin System
+- `TitanSkins` in `TitanPanel.lua`: Registry of skin options.
+- Texture files are organized in `Titan/Artwork/Custom/<SkinName>/`.
+- Setting `path = "None"` (e.g. "Transparent" skin) bypasses texture loading and unloads bar textures via `SetTexture()`, yielding a 100% transparent bar with visible text and icons.
+
+---
+
 ## Important Patterns & Gotchas
 
 ### Vanilla WoW 1.12 API specifics
