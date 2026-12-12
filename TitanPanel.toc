@@ -21,6 +21,7 @@ TitanUIScale.xml
 TitanVolume.xml
 TitanAmmo\TitanAmmo.xml
 TitanBag\TitanBag.xml
+TitanBuffs\TitanBuffs.xml
 TitanClock\TitanClock.xml
 TitanCoords\TitanCoords.xml
 TitanHonorPlus\TitanHonorPlus.xml

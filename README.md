@@ -16,6 +16,7 @@ This is a fork of original Titan for 1.12 client with backported functionalities
 * Added `TitanZoneSpeed` and `TitanStanceSets` to `Titan.toc` (disabled by default).
 * Fixed `TitanItemBonuses` `OnUpdate` / hook nil error when `BonusScanner` is not installed.
 * Added `TitanReputation` module to track the watched or a selected faction's standing, progress, percentage, and session reputation gain.
+* Added `TitanBuffs` module to display an inline bar icon list separating weapon enchants, buffs, and debuffs with optional default `BuffFrame`/`TemporaryEnchantFrame` replacement.
 
 **Version 2.21T.1**
 * Fixed Blizzard UI taint blocking quests requiring money (`TitanHonorPlus` hooks on `QuestRewardCompleteButton_OnClick` / `StaticPopup_OnHide` and `TitanMoney` global override of `OpenCoinPickupFrame`).
