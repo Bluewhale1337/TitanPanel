@@ -21,11 +21,14 @@ function TitanPanelLootTypeButton_OnLoad()
 		savedVariables = {
 			ShowIcon = 1,
 			ShowLabelText = 1,
-		}
+		},
+		onEnable = TitanPanelLootTypeButton_OnEnable,
 	};	
+end
 
-    this:RegisterEvent("PARTY_MEMBERS_CHANGED");
-    this:RegisterEvent("PARTY_LOOT_METHOD_CHANGED");
+function TitanPanelLootTypeButton_OnEnable()
+	TitanPanelLootTypeButton:RegisterEvent("PARTY_MEMBERS_CHANGED");
+	TitanPanelLootTypeButton:RegisterEvent("PARTY_LOOT_METHOD_CHANGED");
 end
 
 function TitanPanelLootTypeButton_OnEvent()

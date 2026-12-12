@@ -94,11 +94,19 @@ function TitanPanelRepairButton_OnLoad()
 	    ShowColoredText = TITAN_NIL,
 	    RepairInventory = TITAN_NIL,
 	    ShowInventory = 1 -- this is no longer a problem :-D
-	}
+	},
+	onEnable = TitanPanelRepairButton_OnEnable,
     };
+end
 
-    this:RegisterEvent("PLAYER_LEAVING_WORLD");
-    this:RegisterEvent("PLAYER_ENTERING_WORLD");
+function TitanPanelRepairButton_OnEnable()
+    TitanPanelRepairButton:RegisterEvent("PLAYER_LEAVING_WORLD");
+    TitanPanelRepairButton:RegisterEvent("PLAYER_ENTERING_WORLD");
+    TitanPanelRepairButton:RegisterEvent("BAG_UPDATE");
+    TitanPanelRepairButton:RegisterEvent("UPDATE_INVENTORY_ALERTS");
+    TitanPanelRepairButton:RegisterEvent("MERCHANT_SHOW");
+    TitanPanelRepairButton:RegisterEvent("MERCHANT_CLOSED");
+    TitanPanelRepairButton_ScanAllItems();
 end
 
 function TitanPanelRepairButton_ScanAllItems()
@@ -212,6 +220,7 @@ end
 
 
 function TitanPanelRepairButton_OnUpdate (Elapsed)
+    if not TitanModule_IsEnabled(TITAN_REPAIR_ID) then return; end
 
     -- Note that Tit_R_CheckForUpdate is a boolean value, boolean values are easier to test for the cpu
     if (not Tit_R_CheckForUpdate) then

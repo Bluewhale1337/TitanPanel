@@ -27,8 +27,20 @@ function TitanOptionSlider_TooltipText(text, value)
 	return text .. GREEN_FONT_COLOR_CODE .. value .. FONT_COLOR_CODE_CLOSE;
 end
 
+function TitanPanelStanceSetsButton_OnEnable()
+	TitanStanceSetsFrame:RegisterEvent("UPDATE_BONUS_ACTIONBAR");
+	TitanStanceSetsFrame:RegisterEvent("SPELLS_CHANGED");
+	TitanWeaponQuickSwapFrame:RegisterEvent("ITEM_LOCK_CHANGED");
+	TitanPanelStanceSetsButton:RegisterEvent("VARIABLES_LOADED");
+end
+
+function TitanPanelStanceSetsButton_OnDisable()
+	TitanStanceSetsFrame:UnregisterAllEvents();
+	TitanWeaponQuickSwapFrame:UnregisterAllEvents();
+	TitanStanceSetsFrame:Hide();
+end
+
 function TitanPanelStanceSetsButton_OnLoad()
-	this:RegisterEvent("VARIABLES_LOADED");
 	-- register plugin
 	this.registry = { 
 		id = TITAN_STANCESETS_ID,
@@ -39,6 +51,8 @@ function TitanPanelStanceSetsButton_OnLoad()
 		frequency = TITAN_STANCESETS_FREQUENCY, 
 		icon = "Interface\\Icons\\Ability_Warrior_ShieldWall",
 		iconWidth = 16,
+		onEnable = TitanPanelStanceSetsButton_OnEnable,
+		onDisable = TitanPanelStanceSetsButton_OnDisable,
 		savedVariables = {
 			ShowIcon = 1,
 			ShowLabelText = 1,
@@ -148,9 +162,6 @@ function TitanStanceSets_UpdateLock()
 end
 
 function TitanStanceSets_OnLoad()
-	this:RegisterEvent("UPDATE_BONUS_ACTIONBAR");
-	this:RegisterEvent("SPELLS_CHANGED");
-	this:RegisterEvent("VARIABLES_LOADED");
 	
 	tinsert(UISpecialFrames, "TitanStanceSetsFrame");
 	UIPanelWindows["TitanStanceSetsFrame"] = nil;

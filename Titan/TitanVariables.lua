@@ -6,7 +6,7 @@ TitanPanelSettings = nil;
 TitanOldSettings = nil;
 
 TITAN_LAST_UPDATED = "November 5th, 2026"
-TITAN_VERSION = "2.21T";
+TITAN_VERSION = "2.22T";
 TITAN_FIRST_LOAD = nil;
 
 -- Constants
@@ -44,6 +44,7 @@ function TitanVariables_InitDetailedSettings()
 			-- Syncronize Plugins/Panel settings
 			TitanVariables_SyncPluginSettings();
 			TitanVariables_SyncPanelSettings();
+			TitanModule_InitAll();
 		end					
 	end	
 end
@@ -107,7 +108,13 @@ end
 
 function TitanVariables_SyncPanelSettings() 
 	-- Synchronize registered and saved variables
-	TitanVariables_SyncRegisterSavedVariables(TITAN_PANEL_SAVED_VARIABLES, TitanPanelSettings);			
+	TitanVariables_SyncRegisterSavedVariables(TITAN_PANEL_SAVED_VARIABLES, TitanPanelSettings);
+	if (type(TitanPanelSettings.DisabledModules) ~= "table") then
+		TitanPanelSettings.DisabledModules = {
+			["TitanStanceSets"] = 1,
+			["ZoneSpeed"] = 1,
+		};
+	end
 end
 
 function TitanVariables_SyncRegisterSavedVariables(registeredVariables, savedVariables)

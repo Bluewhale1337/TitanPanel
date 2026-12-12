@@ -13,7 +13,9 @@
 						TitanPanelItemBonusesButton_OnEvent();
 					</OnEvent>					
 			    <OnUpdate>
-				BonusScanner:OnUpdate(arg1);
+				if (BonusScanner and BonusScanner.OnUpdate and TitanModule_IsEnabled(TITAN_ITEMBONUSES_ID)) then
+					BonusScanner:OnUpdate(arg1);
+				end
 			    </OnUpdate>
 				</Scripts>
 			</Button>

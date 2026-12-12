@@ -144,7 +144,7 @@ end
 function TitanUtils_IsAnyControlFrameVisible()
 	for index, value in TitanPlugins do
 		local frame = getglobal("TitanPanel"..index.."ControlFrame");
-		if (frame:IsVisible()) then
+		if (frame and frame:IsVisible()) then
 			return true;
 		end
 	end
@@ -863,4 +863,98 @@ function TitanUtils_ReleaseTable(t)
 		t[k] = nil
 	end
 	table.insert(TitanPool, t)
+end
+
+
+--------------------------------------------------------------
+-- Module Lifecycle Manager
+--------------------------------------------------------------
+function TitanModule_IsEnabled(id)
+	if (not id) then
+		return false;
+	end
+	if (TitanPanelSettings and type(TitanPanelSettings.DisabledModules) == "table" and TitanPanelSettings.DisabledModules[id]) then
+		return false;
+	end
+	return true;
+end
+
+function TitanModule_Enable(id)
+	if (not id or not TitanPanelSettings) then
+		return;
+	end
+	if (type(TitanPanelSettings.DisabledModules) ~= "table") then
+		TitanPanelSettings.DisabledModules = {};
+	end
+	TitanPanelSettings.DisabledModules[id] = nil;
+
+	local plugin = TitanUtils_GetPlugin(id);
+	if (plugin and plugin.onEnable) then
+		plugin.onEnable();
+	end
+	if (TitanPanel_IsPluginShown(id)) then
+		TitanPanel_InitPanelButtons();
+		TitanPanelButton_UpdateButton(id, 1);
+	end
+end
+
+function TitanModule_Disable(id)
+	if (not id or not TitanPanelSettings) then
+		return;
+	end
+	if (type(TitanPanelSettings.DisabledModules) ~= "table") then
+		TitanPanelSettings.DisabledModules = {};
+	end
+	TitanPanelSettings.DisabledModules[id] = 1;
+
+	if (TitanPanel_IsPluginShown(id)) then
+		TitanPanel_RemoveButton(id);
+	end
+
+	local button = TitanUtils_GetButton(id);
+	if (button) then
+		button:UnregisterAllEvents();
+		button:Hide();
+	end
+
+	local controlFrame = TitanUtils_GetControlFrame(id);
+	if (controlFrame) then
+		controlFrame:Hide();
+	end
+
+	local plugin = TitanUtils_GetPlugin(id);
+	if (plugin and plugin.onDisable) then
+		plugin.onDisable();
+	end
+end
+
+function TitanModule_Toggle()
+	local id = this.value;
+	if (not id) then
+		return;
+	end
+	if (TitanModule_IsEnabled(id)) then
+		TitanModule_Disable(id);
+	else
+		TitanModule_Enable(id);
+	end
+end
+
+function TitanModule_InitAll()
+	for id, plugin in TitanPlugins do
+		if (TitanModule_IsEnabled(id)) then
+			if (plugin and plugin.onEnable) then
+				plugin.onEnable();
+			end
+		else
+			local button = TitanUtils_GetButton(id);
+			if (button) then
+				button:UnregisterAllEvents();
+				button:Hide();
+			end
+			if (plugin and plugin.onDisable) then
+				plugin.onDisable();
+			end
+		end
+	end
 end

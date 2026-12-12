@@ -20,8 +20,15 @@ function TitanPanelClockButton_OnLoad()
 			OffsetHour = 0,
 			Format = TITAN_CLOCK_FORMAT_12H,
 			DisplayOnRightSide = 1,
-		}
+		},
+		onDisable = TitanPanelClockButton_OnDisable,
 	};
+end
+
+function TitanPanelClockButton_OnDisable()
+	if (TitanPanelClockControlFrame) then
+		TitanPanelClockControlFrame:Hide();
+	end
 end
 
 function TitanPanelClockButton_GetButtonText()

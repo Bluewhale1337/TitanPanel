@@ -90,27 +90,6 @@ function TitanPanelHonorPlusButton_OnLoad()
 	-- Register for TitanPanel
 	TitanPanelHonorPlus_Register();
 	
-	-- ** Events **
-	-- For initialisation
-	this:RegisterEvent("VARIABLES_LOADED");
-	-- For registering deaths by Players.
-	this:RegisterEvent("PLAYER_DEAD"); -- And auto-release
-	this:RegisterEvent("CHAT_MSG_COMBAT_HOSTILEPLAYER_HITS");
-	this:RegisterEvent("CHAT_MSG_SPELL_HOSTILEPLAYER_DAMAGE");
-	-- For getting honor bonus data
-	this:RegisterEvent("UPDATE_BATTLEFIELD_SCORE");
-	this:RegisterEvent("UPDATE_WORLD_STATES");
-	-- Tooltip modifications
-	this:RegisterEvent("UPDATE_MOUSEOVER_UNIT");
-	-- Updating titan button/tooltip
-	this:RegisterEvent("CHAT_MSG_COMBAT_HONOR_GAIN");
-	this:RegisterEvent("PLAYER_PVP_KILLS_CHANGED");
-	this:RegisterEvent("PLAYER_PVP_RANK_CHANGED");
-	-- For checking BG queue status
-	this:RegisterEvent("UPDATE_BATTLEFIELD_STATUS");
-	-- For quest honor bonus
-	this:RegisterEvent("CHAT_MSG_SYSTEM");
-	
 	-- Get LeftClick Event
 	this:RegisterForClicks("LeftButtonUp");
 
@@ -128,6 +107,21 @@ function TitanPanelHonorPlusButton_OnLoad()
 	SLASH_TITANHONORPLUS2 = "/thp";
 end
 
+function TitanPanelHonorPlusButton_OnEnable()
+	TitanPanelHonorPlusButton:RegisterEvent("VARIABLES_LOADED");
+	TitanPanelHonorPlusButton:RegisterEvent("PLAYER_DEAD");
+	TitanPanelHonorPlusButton:RegisterEvent("CHAT_MSG_COMBAT_HOSTILEPLAYER_HITS");
+	TitanPanelHonorPlusButton:RegisterEvent("CHAT_MSG_SPELL_HOSTILEPLAYER_DAMAGE");
+	TitanPanelHonorPlusButton:RegisterEvent("UPDATE_BATTLEFIELD_SCORE");
+	TitanPanelHonorPlusButton:RegisterEvent("UPDATE_WORLD_STATES");
+	TitanPanelHonorPlusButton:RegisterEvent("UPDATE_MOUSEOVER_UNIT");
+	TitanPanelHonorPlusButton:RegisterEvent("CHAT_MSG_COMBAT_HONOR_GAIN");
+	TitanPanelHonorPlusButton:RegisterEvent("PLAYER_PVP_KILLS_CHANGED");
+	TitanPanelHonorPlusButton:RegisterEvent("PLAYER_PVP_RANK_CHANGED");
+	TitanPanelHonorPlusButton:RegisterEvent("UPDATE_BATTLEFIELD_STATUS");
+	TitanPanelHonorPlusButton:RegisterEvent("CHAT_MSG_SYSTEM");
+end
+
 -- Setup Titan Registry
 function TitanPanelHonorPlus_Register()
 	this.registry = {
@@ -137,6 +131,7 @@ function TitanPanelHonorPlus_Register()
 		tooltipTitle = TITAN_HONORPLUS_TOOLTIP, 
 		tooltipTextFunction = "TitanPanelHonorPlusButton_GetTooltipText",
 		frequency = 1,
+		onEnable = TitanPanelHonorPlusButton_OnEnable,
 		savedVariables = {
 			ShowIcon = 1,
 			ShowLabelText = 1,
@@ -901,6 +896,7 @@ end
 -- Hooked Scoreboard Function
 ----------------------------
 function TitanHonorPlus_WorldStateScoreFrame_Update()
+	if not TitanModule_IsEnabled(TITAN_HONORPLUS_ID) then return old_WorldStateScoreFrame_Update(); end
 	old_WorldStateScoreFrame_Update();
 	TitanHonorPlus_CheckBonusHonor();
 
@@ -1023,6 +1019,7 @@ end
 
 -- So we can grow the size of the BG scoreboard when we add the new column
 function TitanHonorPlus_WorldStateScoreFrame_Resize(width)
+	if not TitanModule_IsEnabled(TITAN_HONORPLUS_ID) then return old_WorldStateScoreFrame_Resize(); end
 	old_WorldStateScoreFrame_Resize();
 	TitanHonorPlus_WorldStateScoreFrame_Resize_func();
 end
@@ -1084,6 +1081,7 @@ end
 
 TitanPanelHonorPlusButton_oldFCF_Tab_OnClick = FCF_Tab_OnClick;
 function TitanPanelHonorPlusButton_newFCF_Tab_OnClick(button)
+	if not TitanModule_IsEnabled(TITAN_HONORPLUS_ID) then return TitanPanelHonorPlusButton_oldFCF_Tab_OnClick(button); end
 	TitanPanelHonorPlusButton_oldFCF_Tab_OnClick(button);
 	if ( button == "RightButton" ) then
 		local frame = getglobal("ChatFrame" .. this:GetID());
@@ -1106,6 +1104,7 @@ FCF_Tab_OnClick = TitanPanelHonorPlusButton_newFCF_Tab_OnClick;
 
 TitanPanelHonorPlusButton_oldFCF_SetChatTypeColor = FCF_SetChatTypeColor;
 function TitanPanelHonorPlusButton_newFCF_SetChatTypeColor()
+	if not TitanModule_IsEnabled(TITAN_HONORPLUS_ID) then return TitanPanelHonorPlusButton_oldFCF_SetChatTypeColor(); end
 	TitanPanelHonorPlusButton_oldFCF_SetChatTypeColor();
 	if ( UIDROPDOWNMENU_MENU_VALUE == "HONORPLUS" ) then
 		local r,g,b = ColorPickerFrame:GetColorRGB();
@@ -1124,6 +1123,7 @@ FCF_SetChatTypeColor = TitanPanelHonorPlusButton_newFCF_SetChatTypeColor;
 
 TitanPanelHonorPlusButton_oldFCF_CancelFontColorSettings = FCF_CancelFontColorSettings;
 function TitanPanelHonorPlusButton_newFCF_CancelFontColorSettings(prev)
+	if not TitanModule_IsEnabled(TITAN_HONORPLUS_ID) then return TitanPanelHonorPlusButton_oldFCF_CancelFontColorSettings(prev); end
 	TitanPanelHonorPlusButton_oldFCF_CancelFontColorSettings(prev);
 	if ( prev.r and UIDROPDOWNMENU_MENU_VALUE == "HONORPLUS" ) then
 		if ( not TITAN_HONORPLUS_CHATINFO[UnitName("player")] ) then
@@ -1141,6 +1141,7 @@ FCF_CancelFontColorSettings = TitanPanelHonorPlusButton_newFCF_CancelFontColorSe
 
 TitanPanelHonorPlusButton_oldFCFMessageTypeDropDown_OnClick = FCFMessageTypeDropDown_OnClick;
 function TitanPanelHonorPlusButton_newFCFMessageTypeDropDown_OnClick()
+	if not TitanModule_IsEnabled(TITAN_HONORPLUS_ID) then return TitanPanelHonorPlusButton_oldFCFMessageTypeDropDown_OnClick(); end
 	TitanPanelHonorPlusButton_oldFCFMessageTypeDropDown_OnClick();
 	if ( not TITAN_HONORPLUS_CHATINFO[UnitName("player")] ) then
 		TITAN_HONORPLUS_CHATINFO[UnitName("player")] = TITAN_HONORPLUS_CHATINFO["Default"];

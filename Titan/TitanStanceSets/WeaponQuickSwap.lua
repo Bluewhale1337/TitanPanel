@@ -53,7 +53,6 @@ function TitanWeaponQuickSwap_OnLoad()
 
 	if not WeaponSetsExchange then WeaponSetsExchange = TitanWeaponSwap; end;
 	
-	this:RegisterEvent("ITEM_LOCK_CHANGED");
 	--this:RegisterEvent("UPDATE_BONUS_ACTIONBAR");
   --this:RegisterEvent("BAG_UPDATE");
   --this:RegisterEvent("UNIT_INVENTORY_CHANGED");

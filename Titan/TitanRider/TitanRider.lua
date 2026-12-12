@@ -44,17 +44,20 @@ function TitanPanelRiderButton_OnLoad()
 			PlayerState = 1,
 			EquipItems = 1,
 			RiderItems = {"FeetSlot","Trinket0Slot","HandsSlot"}
-		}
+		},
+		onEnable = TitanPanelRiderButton_OnEnable,
 	};
-	this:RegisterEvent("VARIABLES_LOADED")		-- configuration loading
-	this:RegisterEvent("PLAYER_AURAS_CHANGED")	-- mount buff check
-	this:RegisterEvent("ACTIONBAR_UPDATE_USABLE")	-- flight path check
-	this:RegisterEvent("PLAYER_REGEN_DISABLED")	-- combat check
-	this:RegisterEvent("PLAYER_REGEN_ENABLED")	-- combat check
-	this:RegisterEvent("DELETE_ITEM_CONFIRM")		-- delete check
-	this:RegisterEvent("PLAYER_ENTERING_WORLD");
-	this:RegisterEvent("PLAYER_UNGHOST");
-	 
+end
+
+function TitanPanelRiderButton_OnEnable()
+	TitanPanelRiderButton:RegisterEvent("VARIABLES_LOADED");
+	TitanPanelRiderButton:RegisterEvent("PLAYER_AURAS_CHANGED");
+	TitanPanelRiderButton:RegisterEvent("ACTIONBAR_UPDATE_USABLE");
+	TitanPanelRiderButton:RegisterEvent("PLAYER_REGEN_DISABLED");
+	TitanPanelRiderButton:RegisterEvent("PLAYER_REGEN_ENABLED");
+	TitanPanelRiderButton:RegisterEvent("DELETE_ITEM_CONFIRM");
+	TitanPanelRiderButton:RegisterEvent("PLAYER_ENTERING_WORLD");
+	TitanPanelRiderButton:RegisterEvent("PLAYER_UNGHOST");
 end
 
 function TitanPanelRiderButton_GetButtonText(id)

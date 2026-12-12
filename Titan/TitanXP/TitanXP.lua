@@ -16,12 +16,15 @@ function TitanPanelXPButton_OnLoad()
 			ShowXPPerHourSession = 1,
 			ShowIcon = 1,
 			ShowLabelText = 1,
-		}
+		},
+		onEnable = TitanPanelXPButton_OnEnable,
 	};
+end
 
-	this:RegisterEvent("PLAYER_ENTERING_WORLD");
-	this:RegisterEvent("PLAYER_XP_UPDATE");
-	this:RegisterEvent("PLAYER_LEVEL_UP");
+function TitanPanelXPButton_OnEnable()
+	TitanPanelXPButton:RegisterEvent("PLAYER_ENTERING_WORLD");
+	TitanPanelXPButton:RegisterEvent("PLAYER_XP_UPDATE");
+	TitanPanelXPButton:RegisterEvent("PLAYER_LEVEL_UP");
 end
 
 function TitanPanelXPButton_OnShow()

@@ -1,8 +1,0 @@
-<Bindings>
-	<Binding name="TOGGLESTANCESETSDLG" header="TitanStanceSetS">
-		TitanStanceSets_Toggle();
-	</Binding>
-	<Binding name="TitanStanceSetNEXT">
-		TitanStanceSets_Next();
-	</Binding>
-</Bindings>

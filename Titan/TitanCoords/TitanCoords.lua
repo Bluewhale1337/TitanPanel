@@ -20,15 +20,25 @@ function TitanPanelCoordsButton_OnLoad()
 			ShowIcon = 1,
 			ShowLabelText = 1,
 			ShowColoredText = 1,
-		}
+		},
+		onEnable = TitanPanelCoordsButton_OnEnable,
+		onDisable = TitanPanelCoordsButton_OnDisable,
 	};
+end
 
-	this:RegisterEvent("ZONE_CHANGED");
-	this:RegisterEvent("ZONE_CHANGED_INDOORS");
-	this:RegisterEvent("ZONE_CHANGED_NEW_AREA");
-	this:RegisterEvent("MINIMAP_ZONE_CHANGED");
-	this:RegisterEvent("PLAYER_ENTERING_WORLD");
-end 
+function TitanPanelCoordsButton_OnEnable()
+	TitanPanelCoordsButton:RegisterEvent("ZONE_CHANGED");
+	TitanPanelCoordsButton:RegisterEvent("ZONE_CHANGED_INDOORS");
+	TitanPanelCoordsButton:RegisterEvent("ZONE_CHANGED_NEW_AREA");
+	TitanPanelCoordsButton:RegisterEvent("MINIMAP_ZONE_CHANGED");
+	TitanPanelCoordsButton:RegisterEvent("PLAYER_ENTERING_WORLD");
+end
+
+function TitanPanelCoordsButton_OnDisable()
+	if (TitanMapFrame) then
+		TitanMapFrame:Hide();
+	end
+end
 
 function TitanPanelCoordsButton_GetButtonText(id)
 	local button, id = TitanUtils_GetButton(id, true);
@@ -172,6 +182,7 @@ local OFFSET_X = 0.0022;
 local OFFSET_Y = -0.0262;
 
 function TitanMapFrame_OnUpdate()
+	if not TitanModule_IsEnabled(TITAN_COORDS_ID) then this:Hide(); return; end
 	if (TitanGetVar(TITAN_COORDS_ID, "ShowCoordsOnMap")) then
 		local x, y = GetCursorPosition();
 		x = x / WorldMapFrame:GetScale();

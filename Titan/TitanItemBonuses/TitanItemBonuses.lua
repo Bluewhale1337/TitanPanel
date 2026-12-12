@@ -67,6 +67,10 @@ TITAN_ITEMBONUSES_CATEGORIES = {'ATT', 'BON', 'SBON', 'RES', 'SKILL', 'OBON'};
 
 TitanItemBonuses_active = nil;
 
+function TitanPanelItemBonusesButton_OnEnable()
+	TitanPanelItemBonusesButton:RegisterEvent("PLAYER_ENTERING_WORLD");
+end
+
 function TitanPanelItemBonusesButton_OnLoad()
 	this.registry = {
 		id = TITAN_ITEMBONUSES_ID,
@@ -78,6 +82,7 @@ function TitanPanelItemBonusesButton_OnLoad()
 		tooltipTextFunction = "TitanPanelItemBonusesButton_GetTooltipText",
 		icon = "Interface\\Icons\\Spell_Nature_EnchantArmor.blp";
 		iconWidth = 16,
+		onEnable = TitanPanelItemBonusesButton_OnEnable,
 		savedVariables = {
 			ShowLabelText = 1,
 			ShowColoredText = TITAN_NIL,
@@ -86,8 +91,6 @@ function TitanPanelItemBonusesButton_OnLoad()
 			displaybonuses = {},
 		}
 	};
-
-	this:RegisterEvent("PLAYER_ENTERING_WORLD");
 end
 
 function TitanPanelItemBonusesButton_OnEvent() 
@@ -208,7 +211,8 @@ function TitanPanelItemBonusesButton_GetTooltipText()
 end
 
 function TitanPanelItemBonuses_Update()
-	oldBonusScanner_Update();
+	if not TitanModule_IsEnabled(TITAN_ITEMBONUSES_ID) then if oldBonusScanner_Update then oldBonusScanner_Update(); end return; end
+	if (oldBonusScanner_Update) then oldBonusScanner_Update(); end
 	if(TitanItemBonuses_active) then
 		TitanPanelButton_UpdateButton(TITAN_ITEMBONUSES_ID);
 	end

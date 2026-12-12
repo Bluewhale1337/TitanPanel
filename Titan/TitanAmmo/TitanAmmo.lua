@@ -18,11 +18,17 @@ function TitanPanelAmmoButton_OnLoad()
 			ShowIcon = 1,
 			ShowLabelText = 1,
 			ShowColoredText = 1,
-		}
+		},
+		onEnable = TitanPanelAmmoButton_OnEnable,
 	};	
+end
 
- 	this:RegisterEvent("PLAYER_LEAVING_WORLD");
-	this:RegisterEvent("PLAYER_ENTERING_WORLD");
+function TitanPanelAmmoButton_OnEnable()
+	TitanPanelAmmoButton:RegisterEvent("PLAYER_LEAVING_WORLD");
+	TitanPanelAmmoButton:RegisterEvent("PLAYER_ENTERING_WORLD");
+	TitanPanelAmmoButton:RegisterEvent("BAG_UPDATE");
+	TitanPanelAmmoButton:RegisterEvent("ITEM_LOCK_CHANGED");
+	TitanPanelAmmoButton:RegisterEvent("UNIT_INVENTORY_CHANGED");
 end
 
 function TitanPanelAmmoButton_OnEvent()

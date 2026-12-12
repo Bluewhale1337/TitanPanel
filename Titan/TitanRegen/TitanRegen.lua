@@ -32,16 +32,19 @@ function TitanPanelTitanRegenButton_OnLoad()
 			ShowHPRegen = 1,
 			ShowPercentage = TITAN_NIL,
 			ShowColoredText = TITAN_NIL
-		}
-
+		},
+		onEnable = TitanPanelTitanRegenButton_OnEnable,
 	};
 
 	this.timer = 0;	
-	this:RegisterEvent("UNIT_HEALTH");
-	this:RegisterEvent("UNIT_MANA");
-	this:RegisterEvent("PLAYER_ENTERING_WORLD");
-	this:RegisterEvent("PLAYER_REGEN_DISABLED");
-	this:RegisterEvent("PLAYER_REGEN_ENABLED");
+end
+
+function TitanPanelTitanRegenButton_OnEnable()
+	TitanPanelTitanRegenButton:RegisterEvent("UNIT_HEALTH");
+	TitanPanelTitanRegenButton:RegisterEvent("UNIT_MANA");
+	TitanPanelTitanRegenButton:RegisterEvent("PLAYER_ENTERING_WORLD");
+	TitanPanelTitanRegenButton:RegisterEvent("PLAYER_REGEN_DISABLED");
+	TitanPanelTitanRegenButton:RegisterEvent("PLAYER_REGEN_ENABLED");
 end
 
 function TitanPanelTitanRegenButton_OnEvent()

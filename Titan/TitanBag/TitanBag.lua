@@ -23,11 +23,17 @@ function TitanPanelBagButton_OnLoad()
 			ShowIcon = 1,
 			ShowLabelText = 1,
 			ShowColoredText = 1,
-		}
+		},
+		onEnable = TitanPanelBagButton_OnEnable,
 	};	
+end
 
- 	this:RegisterEvent("PLAYER_LEAVING_WORLD");
-	this:RegisterEvent("PLAYER_ENTERING_WORLD");
+function TitanPanelBagButton_OnEnable()
+	TitanPanelBagButton:RegisterEvent("PLAYER_LEAVING_WORLD");
+	TitanPanelBagButton:RegisterEvent("PLAYER_ENTERING_WORLD");
+	TitanPanelBagButton:RegisterEvent("BAG_UPDATE");
+	TitanPanelBagButton:RegisterEvent("ITEM_LOCK_CHANGED");
+	TitanPanelBagButton:RegisterEvent("UNIT_MODEL_CHANGED");
 end
 
 function TitanPanelBagButton_OnEvent()

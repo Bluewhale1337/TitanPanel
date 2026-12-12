@@ -3,6 +3,15 @@ TITAN_ZONE_SPEED_FREQUENCY = 1;
 
 local ZoneSpeed_LastZone = nil;
 
+function TitanPanelZoneSpeedButton_OnEnable()
+	TitanPanelZoneSpeedButton:RegisterEvent("PLAYER_ENTERING_WORLD");
+	TitanPanelZoneSpeedButton:RegisterEvent("PLAYER_LEAVING_WORLD");
+end
+
+function TitanPanelZoneSpeedButton_OnDisable()
+	TitanPanelZoneSpeedButton:UnregisterAllEvents();
+end
+
 function TitanPanelZoneSpeedButton_OnLoad()
 	this.registry = {
 		id = TITAN_ZONE_SPEED_ID,
@@ -15,6 +24,8 @@ function TitanPanelZoneSpeedButton_OnLoad()
 		frequency = TITAN_ZONE_SPEED_FREQUENCY,
 		icon = TITAN_ARTWORK_PATH.."TitanThrown",	
 		iconWidth = 16,
+		onEnable = TitanPanelZoneSpeedButton_OnEnable,
+		onDisable = TitanPanelZoneSpeedButton_OnDisable,
 		savedVariables = {
 			ShowIcon = 1,
 			ShowLabelText = 1,
@@ -23,8 +34,6 @@ function TitanPanelZoneSpeedButton_OnLoad()
 			LastZone = 0
 		}
 	};	
-
-	this:RegisterEvent("VARIABLES_LOADED");
 end
 
 function TitanPanelZoneSpeedButton_GetButtonText(id)

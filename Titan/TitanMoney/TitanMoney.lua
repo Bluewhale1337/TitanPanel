@@ -14,10 +14,18 @@ function TitanPanelMoneyButton_OnLoad()
 		tooltipTextFunction = "TitanPanelMoneyButton_GetTooltipText",
 		frequency = TITAN_MONEY_FREQUENCY,
 		updateType = TITAN_PANEL_UPDATE_TOOLTIP,
+		onEnable = TitanPanelMoneyButton_OnEnable,
 	};
 
 	SmallMoneyFrame_OnLoad();
-	this:RegisterEvent("PLAYER_ENTERING_WORLD");
+end
+
+function TitanPanelMoneyButton_OnEnable()
+	TitanPanelMoneyButton:RegisterEvent("PLAYER_MONEY");
+	TitanPanelMoneyButton:RegisterEvent("PLAYER_TRADE_MONEY");
+	TitanPanelMoneyButton:RegisterEvent("SEND_MAIL_MONEY_CHANGED");
+	TitanPanelMoneyButton:RegisterEvent("SEND_MAIL_COD_CHANGED");
+	TitanPanelMoneyButton:RegisterEvent("PLAYER_ENTERING_WORLD");
 end
 
 function TitanPanelMoneyButton_OnEvent() 

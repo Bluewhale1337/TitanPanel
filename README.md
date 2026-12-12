@@ -10,11 +10,17 @@ This is a fork of original Titan for 1.12 client with backported functionalities
 
 ## Changelog
 
-**Version 2.21T.1
-- Fixed Blizzard UI taint blocking quests requiring money (`TitanHonorPlus` hooks on `QuestRewardCompleteButton_OnClick` / `StaticPopup_OnHide` and `TitanMoney` global override of `OpenCoinPickupFrame`).
+**Version 2.21T.2**
+* Consolidated all modules into the single `Titan/` addon folder (removed 14 separate root stub folders).
+* Added in-game **Modules** submenu to enable/disable modules per character without `/reload`, unregistering events, hiding auxiliary frames, and guarding hooks when disabled.
+* Added `TitanZoneSpeed` and `TitanStanceSets` to `Titan.toc` (disabled by default).
+* Fixed `TitanItemBonuses` `OnUpdate` / hook nil error when `BonusScanner` is not installed.
 
-**Version 2.21T
-- Added **Transparent** skin option that loads no background textures (100% transparent bar, retaining text and icons).
-- Fixed `TitanPanel_SetSkin` to preserve current bar position instead of defaulting to top.
+**Version 2.21T.1**
+* Fixed Blizzard UI taint blocking quests requiring money (`TitanHonorPlus` hooks on `QuestRewardCompleteButton_OnClick` / `StaticPopup_OnHide` and `TitanMoney` global override of `OpenCoinPickupFrame`).
+
+**Version 2.21T**
+* Added **Transparent** skin option that loads no background textures (100% transparent bar, retaining text and icons).
+* Fixed `TitanPanel_SetSkin` to preserve current bar position instead of defaulting to top.
 
 

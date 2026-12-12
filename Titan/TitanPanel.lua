@@ -46,7 +46,8 @@ TITAN_PANEL_SAVED_VARIABLES = {
 	ToolTipsShown = 1,
 	DisableFont = TITAN_NIL,
 	CastingBar = 1,
-	TexturePath = "Interface\\AddOns\\Titan\\Artwork\\"
+	TexturePath = "Interface\\AddOns\\Titan\\Artwork\\",
+	DisabledModules = TITAN_NIL
 };
 
 TitanSkins = {
@@ -108,13 +109,15 @@ function TitanPanelBarButton_OnEvent(frame)
 
 			local realmName = GetCVar("realmName");
 
-			if ( ServerTimeOffsets[realmName] ) then
+			if ( TITAN_CLOCK_ID and TitanUtils_IsPluginRegistered(TITAN_CLOCK_ID) and TitanModule_IsEnabled(TITAN_CLOCK_ID) and ServerTimeOffsets[realmName] ) then
 				TitanSetVar(TITAN_CLOCK_ID, "OffsetHour", ServerTimeOffsets[realmName]);
 			end
 
 		elseif ( event == "PLAYER_LEAVING_WORLD" ) then
 			local realmName = GetCVar("realmName");
-			ServerTimeOffsets[realmName] = TitanGetVar(TITAN_CLOCK_ID, "OffsetHour");
+			if ( TITAN_CLOCK_ID and TitanUtils_IsPluginRegistered(TITAN_CLOCK_ID) and TitanModule_IsEnabled(TITAN_CLOCK_ID) ) then
+				ServerTimeOffsets[realmName] = TitanGetVar(TITAN_CLOCK_ID, "OffsetHour");
+			end
 			
 		elseif (event == "TIME_PLAYED_MSG") then
 			-- Remember play time
@@ -617,7 +620,7 @@ function TitanPanel_InitPanelButtons()
 
 	TitanPanelBarButton_DisplayBarsWanted();
 	-- Position Clock first if it's displayed on the far right side
-	if ( TitanUtils_TableContainsValue(TitanPanelSettings.Buttons, TITAN_CLOCK_ID) and TitanGetVar(TITAN_CLOCK_ID, "DisplayOnRightSide") ) then
+	if ( TITAN_CLOCK_ID and TitanModule_IsEnabled(TITAN_CLOCK_ID) and TitanUtils_TableContainsValue(TitanPanelSettings.Buttons, TITAN_CLOCK_ID) and TitanGetVar(TITAN_CLOCK_ID, "DisplayOnRightSide") ) then
 		isClockOnRightSide = 1;
 		button = TitanUtils_GetButton(TITAN_CLOCK_ID);
 		local i = TitanPanel_GetButtonNumber(TITAN_CLOCK_ID)
@@ -638,7 +641,7 @@ function TitanPanel_InitPanelButtons()
 	
 	-- Position all the buttons 
 	for index, id in TitanPanelSettings.Buttons do 
-		if ( TitanUtils_IsPluginRegistered(id) ) then
+		if ( TitanUtils_IsPluginRegistered(id) and TitanModule_IsEnabled(id) ) then
 			local i = TitanPanel_GetButtonNumber(id);
 			if(TitanPanelSettings.Location[i] == nil) then
 				if id ~= "AuxAutoHide" then
@@ -819,7 +822,7 @@ function TitanPanelButton_Justify()
 
 	-- Check if clock displayed on the far right side
 	local isClockOnRightSide;
-	if ( TitanUtils_TableContainsValue(TitanPanelSettings.Buttons, TITAN_CLOCK_ID) and TitanGetVar(TITAN_CLOCK_ID, "DisplayOnRightSide") ) then
+	if ( TITAN_CLOCK_ID and TitanModule_IsEnabled(TITAN_CLOCK_ID) and TitanUtils_TableContainsValue(TitanPanelSettings.Buttons, TITAN_CLOCK_ID) and TitanGetVar(TITAN_CLOCK_ID, "DisplayOnRightSide") ) then
 		isClockOnRightSide = 1;
 	end
 	
@@ -1007,7 +1010,10 @@ function TitanPanel_SetScale()
 
 	for index, value in TitanPlugins do
 		if index ~= nil then
-			TitanUtils_GetButton(index):SetScale(scale);
+			local btn = TitanUtils_GetButton(index);
+			if (btn) then
+				btn:SetScale(scale);
+			end
 		end
 	end
 end
@@ -1041,6 +1047,9 @@ function TitanPanelRightClickMenu_PrepareBarMenu()
 		TitanPanel_LoadServerSettingsMenu();
 		if ( UIDROPDOWNMENU_MENU_VALUE == "Skins" or UIDROPDOWNMENU_MENU_VALUE == "SkinsAux" ) then
 			TitanPanel_SkinsMenu();
+		end
+		if ( UIDROPDOWNMENU_MENU_VALUE == "Modules" ) then
+			TitanPanel_ModulesMenu();
 		end
 		return;
 	end
@@ -1091,6 +1100,12 @@ function TitanPanel_MainMenu()
 	end
 
 	TitanPanelRightClickMenu_AddSpacer();
+
+	info = {};
+	info.text = TITAN_PANEL_MENU_MODULES;
+	info.value = "Modules";
+	info.hasArrow = 1;
+	UIDropDownMenu_AddButton(info);
 
 	if frame == "TitanPanelBarButton" then
 		info = {};
@@ -1254,6 +1269,24 @@ function TitanPanel_SkinMenu_SetSkin()
 	TitanPanel_SetSkin(this.value);
 end
 
+function TitanPanel_ModulesMenu()
+	local info = {};
+	for index, id in TitanPluginsIndex do
+		if (id ~= "AutoHide" and id ~= "AuxAutoHide") then
+			local plugin = TitanUtils_GetPlugin(id);
+			if (plugin and plugin.menuText) then
+				info = {};
+				info.text = plugin.menuText;
+				info.value = id;
+				info.func = TitanModule_Toggle;
+				info.checked = TitanModule_IsEnabled(id);
+				info.keepShownOnClick = 1;
+				UIDropDownMenu_AddButton(info, UIDROPDOWNMENU_MENU_LEVEL);
+			end
+		end
+	end
+end
+
 function TitanPanel_SkinsMenu()
 	local info = {};
 
@@ -1342,7 +1375,7 @@ function TitanPanel_BuildOtherPluginsMenu()
 		end
 			
 		if ( UIDROPDOWNMENU_MENU_VALUE == "Addons_" .. plugin.category ) then
-			if (not plugin.builtIn) then
+			if (not plugin.builtIn and TitanModule_IsEnabled(id)) then
 				checked = nil;
 				if ( TitanPanel_IsPluginShown(id) ) then
 					checked = 1;
@@ -1374,7 +1407,7 @@ function TitanPanel_BuildPluginsMenu()
 		
 		for index, id in TitanPluginsIndex do
 			plugin = TitanUtils_GetPlugin(id);
-			if ( plugin.builtIn and ( TitanPanel_GetPluginSide(id) == "Left") ) then
+			if ( plugin.builtIn and TitanModule_IsEnabled(id) and ( TitanPanel_GetPluginSide(id) == "Left") ) then
 				checked = nil;
 				if ( TitanPanel_IsPluginShown(id) ) then
 					checked = 1;
@@ -1399,7 +1432,7 @@ function TitanPanel_BuildPluginsMenu()
 	
 		for index, id in TitanPluginsIndex do
 			plugin = TitanUtils_GetPlugin(id);
-			if ( plugin.builtIn and ( TitanPanel_GetPluginSide(id) == "Right") ) then
+			if ( plugin.builtIn and TitanModule_IsEnabled(id) and ( TitanPanel_GetPluginSide(id) == "Right") ) then
 				checked = nil;
 				if ( TitanPanel_IsPluginShown(id) ) then
 					checked = 1;
@@ -1426,7 +1459,7 @@ function TitanPanel_BuildPluginsMenu()
 		
 		for index, id in TitanPluginsIndex do
 			plugin = TitanUtils_GetPlugin(id);
-			if ( plugin.builtIn and ( TitanPanel_GetPluginSide(id) == "Left") ) then
+			if ( plugin.builtIn and TitanModule_IsEnabled(id) and ( TitanPanel_GetPluginSide(id) == "Left") ) then
 				checked = nil;
 				if ( TitanPanel_IsPluginShown(id) ) then
 					checked = 1;
@@ -1451,7 +1484,7 @@ function TitanPanel_BuildPluginsMenu()
 	
 		for index, id in TitanPluginsIndex do
 			plugin = TitanUtils_GetPlugin(id);
-			if ( plugin.builtIn and ( TitanPanel_GetPluginSide(id) == "Right") ) then
+			if ( plugin.builtIn and TitanModule_IsEnabled(id) and ( TitanPanel_GetPluginSide(id) == "Right") ) then
 				checked = nil;
 				if ( TitanPanel_IsPluginShown(id) ) then
 					checked = 1;
@@ -1482,7 +1515,7 @@ function TitanPanel_IsPluginShown(id)
 end
 
 function TitanPanel_GetPluginSide(id)
-	if ( id == TITAN_CLOCK_ID and TitanGetVar(TITAN_CLOCK_ID, "DisplayOnRightSide") ) then
+	if ( TITAN_CLOCK_ID and TitanModule_IsEnabled(TITAN_CLOCK_ID) and id == TITAN_CLOCK_ID and TitanGetVar(TITAN_CLOCK_ID, "DisplayOnRightSide") ) then
 		return "Right";
 	elseif ( TitanPanelButton_IsIcon(id) ) then
 		return "Right";
