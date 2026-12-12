@@ -2,6 +2,8 @@
 
 Titan Panel for World of Warcraft 1.12. Adds control panels and information bars to top and bottom of screen.
 
+**Original Author:** Adsertor
+
 ## Changelog
 
 ### Version 2.21T
