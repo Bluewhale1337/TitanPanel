@@ -1,2 +1,0 @@
-Checked 34 files.
-No syntax errors found.
