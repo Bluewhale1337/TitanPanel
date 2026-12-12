@@ -260,7 +260,7 @@
 		</Frames>
 		<Layers>
 			<Layer level="ARTWORK">
-  				<Texture file="Interface\Addons\Titan\TitanStanceSets\Images\UI-Character-General-TopLeft">
+  				<Texture file="Interface\Addons\TitanPanel\TitanStanceSets\Images\UI-Character-General-TopLeft">
   					<Size>
   						<AbsDimension x="256" y="256"/>
   					</Size>

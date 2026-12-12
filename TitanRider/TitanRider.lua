@@ -34,7 +34,7 @@ function TitanPanelRiderButton_OnLoad()
 		tooltipTitle = TITAN_RIDER_LOCALE["tooltip"],
 		tooltipTextFunction = "TitanPanelRiderButton_GetTooltipText",
 		frequency = TITAN_RIDER_FREQUENCY, 
-		icon = "Interface\\AddOns\\Titan\\Artwork\\TitanRider",
+		icon = "Interface\\AddOns\\TitanPanel\\Artwork\\TitanRider",
 		iconWidth = 16,
 		savedVariables = {
 			ShowIcon = 1,

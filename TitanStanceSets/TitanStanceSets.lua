@@ -153,11 +153,11 @@ end
 
 function TitanStanceSets_UpdateLock()
 	if(TitanStanceSetsOptions.TitanStanceSetsLocked) then
-		TitanStanceSetsLockNorm:SetTexture("Interface\\AddOns\\Titan\\TitanStanceSets\\Images\\LockButton-Locked-Up");
-		TitanStanceSetsLockPush:SetTexture("Interface\\AddOns\\Titan\\TitanStanceSets\\Images\\LockButton-Locked-Down");
+		TitanStanceSetsLockNorm:SetTexture("Interface\\AddOns\\TitanPanel\\TitanStanceSets\\Images\\LockButton-Locked-Up");
+		TitanStanceSetsLockPush:SetTexture("Interface\\AddOns\\TitanPanel\\TitanStanceSets\\Images\\LockButton-Locked-Down");
 	else
-		TitanStanceSetsLockNorm:SetTexture("Interface\\AddOns\\Titan\\TitanStanceSets\\Images\\LockButton-Unlocked-Up");
-		TitanStanceSetsLockPush:SetTexture("Interface\\AddOns\\Titan\\TitanStanceSets\\Images\\LockButton-Unlocked-Down");
+		TitanStanceSetsLockNorm:SetTexture("Interface\\AddOns\\TitanPanel\\TitanStanceSets\\Images\\LockButton-Unlocked-Up");
+		TitanStanceSetsLockPush:SetTexture("Interface\\AddOns\\TitanPanel\\TitanStanceSets\\Images\\LockButton-Unlocked-Down");
 	end
 end
 

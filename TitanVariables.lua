@@ -115,6 +115,9 @@ function TitanVariables_SyncPanelSettings()
 			["ZoneSpeed"] = 1,
 		};
 	end
+	if (type(TitanPanelSettings.TexturePath) == "string") then
+		TitanPanelSettings.TexturePath = string.gsub(TitanPanelSettings.TexturePath, "Interface\\AddOns\\Titan\\", "Interface\\AddOns\\TitanPanel\\");
+	end
 end
 
 function TitanVariables_SyncRegisterSavedVariables(registeredVariables, savedVariables)

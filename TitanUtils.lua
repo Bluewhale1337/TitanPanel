@@ -1,5 +1,5 @@
 -- Constants
-TITAN_ARTWORK_PATH = "Interface\\AddOns\\Titan\\Artwork\\";
+TITAN_ARTWORK_PATH = "Interface\\AddOns\\TitanPanel\\Artwork\\";
 TITAN_THRESHOLD_EXCEPTION_COLOR = GRAY_FONT_COLOR;
 
 -- Tables

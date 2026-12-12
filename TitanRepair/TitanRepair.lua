@@ -82,7 +82,7 @@ function TitanPanelRepairButton_OnLoad()
 	buttonTextFunction = "TitanPanelRepairButton_GetButtonText",
 	tooltipTitle = REPAIR_LOCALE["tooltip"],
 	tooltipTextFunction = "TitanPanelRepairButton_GetTooltipText",
-	icon = "Interface\\AddOns\\Titan\\Artwork\\TitanRepair",
+	icon = "Interface\\AddOns\\TitanPanel\\Artwork\\TitanRepair",
 	iconWidth = 16,
 	savedVariables = {
 	    ShowIcon = 1,

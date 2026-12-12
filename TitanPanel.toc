@@ -30,6 +30,7 @@ TitanMoney\TitanMoney.xml
 TitanPerformance\TitanPerformance.xml
 TitanRegen\TitanRegen.xml
 TitanRepair\TitanRepair.xml
+TitanReputation\TitanReputation.xml
 TitanRider\TitanRider.xml
 TitanStanceSets\WeaponQuickSwap.xml
 TitanStanceSets\TitanStanceSets.xml

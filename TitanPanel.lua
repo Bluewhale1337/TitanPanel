@@ -46,29 +46,29 @@ TITAN_PANEL_SAVED_VARIABLES = {
 	ToolTipsShown = 1,
 	DisableFont = TITAN_NIL,
 	CastingBar = 1,
-	TexturePath = "Interface\\AddOns\\Titan\\Artwork\\",
+	TexturePath = "Interface\\AddOns\\TitanPanel\\Artwork\\",
 	DisabledModules = TITAN_NIL
 };
 
 TitanSkins = {
-	{ name = "Christmas", path = "Interface\\AddOns\\Titan\\Artwork\\Custom\\Christmas Skin\\"},
-	{ name = "Crusader", path = "Interface\\AddOns\\Titan\\Artwork\\Custom\\Crusader Skin\\"},
-	{ name = "Cursed Orange", path = "Interface\\AddOns\\Titan\\Artwork\\Custom\\Cursed Orange Skin\\"},
-	{ name = "Dark Wood", path = "Interface\\AddOns\\Titan\\Artwork\\Custom\\Dark Wood Skin\\"},
-	{ name = "Deep Cave", path = "Interface\\AddOns\\Titan\\Artwork\\Custom\\Deep Cave Skin\\"},
-	{ name = "Elfwood", path = "Interface\\AddOns\\Titan\\Artwork\\Custom\\Elfwood Skin\\"},
-	{ name = "Engineer", path = "Interface\\AddOns\\Titan\\Artwork\\Custom\\Engineer Skin\\"},
-	{ name = "Frozen Metal", path = "Interface\\AddOns\\Titan\\Artwork\\Custom\\Frozen Metal Skin\\"},
-	{ name = "Graphic", path = "Interface\\AddOns\\Titan\\Artwork\\Custom\\Graphic Skin\\"},
-	{ name = "Graveyard", path = "Interface\\AddOns\\Titan\\Artwork\\Custom\\Graveyard Skin\\"},
-	{ name = "Hidden Leaf", path = "Interface\\AddOns\\Titan\\Artwork\\Custom\\Hidden Leaf Skin\\"},
-	{ name = "Holy Warrior", path = "Interface\\AddOns\\Titan\\Artwork\\Custom\\Holy Warrior Skin\\"},
-	{ name = "Nightlife", path = "Interface\\AddOns\\Titan\\Artwork\\Custom\\Nightlife Skin\\"},
-	{ name = "Orgrimmar", path = "Interface\\AddOns\\Titan\\Artwork\\Custom\\Orgrimmar Skin\\"},
-	{ name = "Plate", path = "Interface\\AddOns\\Titan\\Artwork\\Custom\\Plate Skin\\"},
+	{ name = "Christmas", path = "Interface\\AddOns\\TitanPanel\\Artwork\\Custom\\Christmas Skin\\"},
+	{ name = "Crusader", path = "Interface\\AddOns\\TitanPanel\\Artwork\\Custom\\Crusader Skin\\"},
+	{ name = "Cursed Orange", path = "Interface\\AddOns\\TitanPanel\\Artwork\\Custom\\Cursed Orange Skin\\"},
+	{ name = "Dark Wood", path = "Interface\\AddOns\\TitanPanel\\Artwork\\Custom\\Dark Wood Skin\\"},
+	{ name = "Deep Cave", path = "Interface\\AddOns\\TitanPanel\\Artwork\\Custom\\Deep Cave Skin\\"},
+	{ name = "Elfwood", path = "Interface\\AddOns\\TitanPanel\\Artwork\\Custom\\Elfwood Skin\\"},
+	{ name = "Engineer", path = "Interface\\AddOns\\TitanPanel\\Artwork\\Custom\\Engineer Skin\\"},
+	{ name = "Frozen Metal", path = "Interface\\AddOns\\TitanPanel\\Artwork\\Custom\\Frozen Metal Skin\\"},
+	{ name = "Graphic", path = "Interface\\AddOns\\TitanPanel\\Artwork\\Custom\\Graphic Skin\\"},
+	{ name = "Graveyard", path = "Interface\\AddOns\\TitanPanel\\Artwork\\Custom\\Graveyard Skin\\"},
+	{ name = "Hidden Leaf", path = "Interface\\AddOns\\TitanPanel\\Artwork\\Custom\\Hidden Leaf Skin\\"},
+	{ name = "Holy Warrior", path = "Interface\\AddOns\\TitanPanel\\Artwork\\Custom\\Holy Warrior Skin\\"},
+	{ name = "Nightlife", path = "Interface\\AddOns\\TitanPanel\\Artwork\\Custom\\Nightlife Skin\\"},
+	{ name = "Orgrimmar", path = "Interface\\AddOns\\TitanPanel\\Artwork\\Custom\\Orgrimmar Skin\\"},
+	{ name = "Plate", path = "Interface\\AddOns\\TitanPanel\\Artwork\\Custom\\Plate Skin\\"},
 	{ name = "Transparent", path = "None"},
-	{ name = "Tribal", path = "Interface\\AddOns\\Titan\\Artwork\\Custom\\Tribal Skin\\"},
-	{ name = "X-Perl", path = "Interface\\AddOns\\Titan\\Artwork\\Custom\\X-Perl\\"},
+	{ name = "Tribal", path = "Interface\\AddOns\\TitanPanel\\Artwork\\Custom\\Tribal Skin\\"},
+	{ name = "X-Perl", path = "Interface\\AddOns\\TitanPanel\\Artwork\\Custom\\X-Perl\\"},
 };
 
 function TitanPanelBarButton_OnLoad()
@@ -1291,7 +1291,7 @@ function TitanPanel_SkinsMenu()
 	local info = {};
 
 	info.text = "Titan Default";
-	info.value = "Interface\\AddOns\\Titan\\Artwork\\";
+	info.value = "Interface\\AddOns\\TitanPanel\\Artwork\\";
 	info.func = TitanPanel_SkinMenu_SetSkin;
 	info.checked = (TitanPanelGetVar("TexturePath") == info.value);
 	UIDropDownMenu_AddButton(info, UIDROPDOWNMENU_MENU_LEVEL);

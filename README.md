@@ -11,10 +11,11 @@ This is a fork of original Titan for 1.12 client with backported functionalities
 ## Changelog
 
 **Version 2.21T.2**
-* Consolidated all modules into the single `Titan/` addon folder (removed 14 separate root stub folders).
+* Consolidated all modules into the single `TitanPanel/` root addon folder (`TitanPanel.toc`), updated all `Interface\AddOns\TitanPanel\` artwork/skin paths, and added SavedVariables `TexturePath` migration.
 * Added in-game **Modules** submenu to enable/disable modules per character without `/reload`, unregistering events, hiding auxiliary frames, and guarding hooks when disabled.
 * Added `TitanZoneSpeed` and `TitanStanceSets` to `Titan.toc` (disabled by default).
 * Fixed `TitanItemBonuses` `OnUpdate` / hook nil error when `BonusScanner` is not installed.
+* Added `TitanReputation` module to track the watched or a selected faction's standing, progress, percentage, and session reputation gain.
 
 **Version 2.21T.1**
 * Fixed Blizzard UI taint blocking quests requiring money (`TitanHonorPlus` hooks on `QuestRewardCompleteButton_OnClick` / `StaticPopup_OnHide` and `TitanMoney` global override of `OpenCoinPickupFrame`).
