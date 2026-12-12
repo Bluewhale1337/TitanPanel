@@ -25,9 +25,6 @@ local TITAN_HONORPLUS_TOOLTIPLINE = nil;
 -- Next time to check.
 local TITAN_HONORPLUS_BGAPI_NEXT = 0;
 
--- Prevent double quest counting
-local TITAN_HONORPLUS_QUEST_COUNTED = 0;
-
 -- Gives standard class colour
 TITAN_HONORPLUS_CLASSCOLORINDEX = {
 	[1] = "|cffff7d0a",
@@ -84,8 +81,6 @@ local vC = nil;
 ----------------------------
 local old_WorldStateScoreFrame_Update; 		-- Battlegrounds score sheet. Display update.
 local old_WorldStateScoreFrame_Resize; 		-- When we add a new column to the scoreboard we need to resize it differently.
-local old_StaticPopup_OnHide;				-- Detects when you click 'hide' on BG invite request.
-local old_QuestRewardCompleteButton_OnClick;	-- Add bonus honor from quests.
 
 ----------------------------
 -- On Load
@@ -113,8 +108,8 @@ function TitanPanelHonorPlusButton_OnLoad()
 	this:RegisterEvent("PLAYER_PVP_RANK_CHANGED");
 	-- For checking BG queue status
 	this:RegisterEvent("UPDATE_BATTLEFIELD_STATUS");
-	-- To prevent counting quest honor twice from lag
-	this:RegisterEvent("QUEST_COMPLETE");
+	-- For quest honor bonus
+	this:RegisterEvent("CHAT_MSG_SYSTEM");
 	
 	-- Get LeftClick Event
 	this:RegisterForClicks("LeftButtonUp");
@@ -126,12 +121,6 @@ function TitanPanelHonorPlusButton_OnLoad()
 	-- Resizing the BG scoreboard
 	old_WorldStateScoreFrame_Resize = WorldStateScoreFrame_Resize;
 	WorldStateScoreFrame_Resize = TitanHonorPlus_WorldStateScoreFrame_Resize
-	-- Dynamic query dialog is hidden
-	old_StaticPopup_OnHide = StaticPopup_OnHide;
-	StaticPopup_OnHide = TitanHonorPlus_StaticPopup_OnHide;
-	-- Getting quest bonus honor
-	old_QuestRewardCompleteButton_OnClick = QuestRewardCompleteButton_OnClick;
-	QuestRewardCompleteButton_OnClick = TitanHonorPlus_QuestRewardCompleteButton_OnClick;
 	
 	-- Kill List.
 	SlashCmdList["TITANHONORPLUS"] = TitanHonorPlus_PrintKills;
@@ -365,8 +354,15 @@ function TitanPanelHonorPlusButton_OnEvent()
 		TitanHonorPlus_CheckBGConfirm();
 ---------------------------------------
 
-	elseif (event == "QUEST_COMPLETE") then
-		TITAN_HONORPLUS_QUEST_COUNTED = 0;
+	elseif (event == "CHAT_MSG_SYSTEM") then
+		if (arg1 and TITAN_HONORPLUS_QUESTS and ERR_QUEST_COMPLETE_S and vC and TITAN_HONORPLUS and TITAN_HONORPLUS[vC]) then
+			for questName, honor in pairs(TITAN_HONORPLUS_QUESTS) do
+				if (arg1 == string.format(ERR_QUEST_COMPLETE_S, questName)) then
+					TITAN_HONORPLUS[vC]['todayb'] = TITAN_HONORPLUS[vC]['todayb'] + honor;
+					break;
+				end
+			end
+		end
 ---------------------------------------
 		
 	-- I've seen other implementations of gathering battleground player data, and it all looked very messy, using function hooks, and the dreadful OnUpdate, ARGH!
@@ -473,17 +469,12 @@ function TitanHonorPlus_CheckBGConfirm()
 				end
 				StaticPopup_Hide("CONFIRM_BATTLEFIELD_ENTRY");
 			end
+		elseif (TITAN_HONORPLUS_BGCONFIRM ~= 0) then
+			TITAN_HONORPLUS_BGCONFIRM = 0;
+			DEFAULT_CHAT_FRAME:AddMessage(NORMAL_FONT_COLOR_CODE..TITAN_HONORPLUS_AUTOJOINBG_CANCEL..FONT_COLOR_CODE_CLOSE);
 		end
-	end
-end
-
--- If the "Hide" button is clicked when ready to enter BG.
--- It means the user doesn't want to join, so we disable auto-join.
-function TitanHonorPlus_StaticPopup_OnHide()
-	old_StaticPopup_OnHide();
-	if (this.which == "CONFIRM_BATTLEFIELD_ENTRY") and (TITAN_HONORPLUS_BGCONFIRM ~= 0) then
+	elseif (TITAN_HONORPLUS_BGCONFIRM ~= 0) then
 		TITAN_HONORPLUS_BGCONFIRM = 0;
-		DEFAULT_CHAT_FRAME:AddMessage(NORMAL_FONT_COLOR_CODE..TITAN_HONORPLUS_AUTOJOINBG_CANCEL..FONT_COLOR_CODE_CLOSE);
 	end
 end
 
@@ -904,18 +895,6 @@ function TitanPanelHonorPlusRound(x)
 		x = x + 0.5;
 	end
 	return math.floor(x);
-end
-
-----------------------------
--- Hooked Quest Completion Function
-----------------------------
-function TitanHonorPlus_QuestRewardCompleteButton_OnClick()
-	old_QuestRewardCompleteButton_OnClick();
-
-	if (TITAN_HONORPLUS_QUESTS[GetTitleText()]) then
-		TITAN_HONORPLUS[vC]['todayb'] = TITAN_HONORPLUS[vC]['todayb'] + TITAN_HONORPLUS_QUESTS[GetTitleText()];
-		TITAN_HONORPLUS_QUEST_COUNTED = 1;
-	end
 end
 
 ----------------------------

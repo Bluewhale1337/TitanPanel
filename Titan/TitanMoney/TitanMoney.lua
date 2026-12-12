@@ -18,9 +18,6 @@ function TitanPanelMoneyButton_OnLoad()
 
 	SmallMoneyFrame_OnLoad();
 	this:RegisterEvent("PLAYER_ENTERING_WORLD");
-
-	WoW_OpenCoinPickupFrame = OpenCoinPickupFrame;	
-	OpenCoinPickupFrame = Titan_OpenCoinPickupFrame;
 end
 
 function TitanPanelMoneyButton_OnEvent() 
@@ -37,7 +34,7 @@ end
 function TitanPanelMoneyCopperButton_OnClick(button)
 	if (button == "LeftButton") then
 		local parent = this:GetParent();
-		OpenCoinPickupFrame(1, MoneyTypeInfo[parent.moneyType].UpdateFunc(), parent);
+		Titan_OpenCoinPickupFrame(1, MoneyTypeInfo[parent.moneyType].UpdateFunc(), parent);
 		parent.hasPickup = 1;
 	end
 end
@@ -45,7 +42,7 @@ end
 function TitanPanelMoneySilverButton_OnClick(button)
 	if (button == "LeftButton") then
 		local parent = this:GetParent();
-		OpenCoinPickupFrame(COPPER_PER_SILVER, MoneyTypeInfo[parent.moneyType].UpdateFunc(), parent);
+		Titan_OpenCoinPickupFrame(COPPER_PER_SILVER, MoneyTypeInfo[parent.moneyType].UpdateFunc(), parent);
 		parent.hasPickup = 1;
 	end
 end
@@ -53,7 +50,7 @@ end
 function TitanPanelMoneyGoldButton_OnClick(button)
 	if (button == "LeftButton") then
 		local parent = this:GetParent();
-		OpenCoinPickupFrame(COPPER_PER_GOLD, MoneyTypeInfo[parent.moneyType].UpdateFunc(), parent);
+		Titan_OpenCoinPickupFrame(COPPER_PER_GOLD, MoneyTypeInfo[parent.moneyType].UpdateFunc(), parent);
 		parent.hasPickup = 1;
 	end
 end
@@ -177,7 +174,7 @@ function Titan_OpenCoinPickupFrame(multiplier, maxMoney, parent)
 		CoinPickupGoldIcon:Hide();
 	end
 
-	position = TitanUtils_GetRealPosition(TITAN_MONEY_ID);
+	local position = TitanUtils_GetRealPosition(TITAN_MONEY_ID);
 
 
 	local scale = TitanPanelGetVar("Scale");
