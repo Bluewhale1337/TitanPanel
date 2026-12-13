@@ -26,15 +26,20 @@ TitanClock\TitanClock.xml
 TitanCoords\TitanCoords.xml
 TitanHonorPlus\TitanHonorPlus.xml
 TitanItemBonuses\TitanItemBonuses.xml
+TitanLockouts\TitanLockouts.xml
 TitanLootType\TitanLootType.xml
 TitanMoney\TitanMoney.xml
 TitanPerformance\TitanPerformance.xml
+TitanReagents\TitanReagents.xml
 TitanRegen\TitanRegen.xml
 TitanRepair\TitanRepair.xml
 TitanReputation\TitanReputation.xml
+TitanRested\TitanRested.xml
 TitanRider\TitanRider.xml
 TitanStanceSets\WeaponQuickSwap.xml
 TitanStanceSets\TitanStanceSets.xml
+TitanTracking\TitanTracking.xml
+TitanTravel\TitanTravel.xml
 TitanXP\TitanXP.xml
 TitanZoneSpeed\TitanZoneSpeed.xml
 
