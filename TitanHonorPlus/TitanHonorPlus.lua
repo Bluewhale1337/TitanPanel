@@ -120,6 +120,16 @@ function TitanPanelHonorPlusButton_OnEnable()
 	TitanPanelHonorPlusButton:RegisterEvent("PLAYER_PVP_RANK_CHANGED");
 	TitanPanelHonorPlusButton:RegisterEvent("UPDATE_BATTLEFIELD_STATUS");
 	TitanPanelHonorPlusButton:RegisterEvent("CHAT_MSG_SYSTEM");
+	if (not vLoaded) then
+		vVar = true;
+		TitanHonorPlus_Initialize();
+	end
+end
+
+function TitanPanelHonorPlusButton_OnDisable()
+	if (TitanHonorPlus_TipBuddy_Main_Frame) then
+		TitanHonorPlus_TipBuddy_Main_Frame:Hide();
+	end
 end
 
 -- Setup Titan Registry
@@ -132,6 +142,7 @@ function TitanPanelHonorPlus_Register()
 		tooltipTextFunction = "TitanPanelHonorPlusButton_GetTooltipText",
 		frequency = 1,
 		onEnable = TitanPanelHonorPlusButton_OnEnable,
+		onDisable = TitanPanelHonorPlusButton_OnDisable,
 		savedVariables = {
 			ShowIcon = 1,
 			ShowLabelText = 1,
@@ -182,8 +193,10 @@ function TitanHonorPlus_Initialize()
 			TitanHonorPlus_TipBuddy_TargetName_Text:ClearAllPoints();
 			TitanHonorPlus_TipBuddy_TargetName_Text:SetPoint("BOTTOMLEFT", "TipBuddy_Main_Frame", "TOPLEFT", 0, 0);
 		end
-		TitanPanelButton_UpdateButton(TITAN_HONORPLUS_ID);
-		TitanPanelButton_UpdateTooltip();
+		if (TitanPanelHonorPlusButton and TitanPanelHonorPlusButton:IsVisible()) then
+			TitanPanelButton_UpdateButton(TITAN_HONORPLUS_ID);
+			TitanPanelButton_UpdateTooltip();
+		end
 		vLoaded = true;
 	end
 end

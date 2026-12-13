@@ -107,14 +107,28 @@ function TitanVariables_SyncPluginSettings()
 end
 
 function TitanVariables_SyncPanelSettings() 
+	-- Migrate legacy DisabledModules before syncing saved variables
+	if (type(TitanPanelSettings.DisabledModules) == "table" and type(TitanPanelSettings.Buttons) == "table") then
+		local newButtons = {};
+		local newLocation = {};
+		local hasLocation = (type(TitanPanelSettings.Location) == "table");
+		for i = 1, table.getn(TitanPanelSettings.Buttons) do
+			local id = TitanPanelSettings.Buttons[i];
+			if (id and not TitanPanelSettings.DisabledModules[id]) then
+				table.insert(newButtons, id);
+				if (hasLocation) then
+					newLocation[table.getn(newButtons)] = TitanPanelSettings.Location[i];
+				end
+			end
+		end
+		TitanPanelSettings.Buttons = newButtons;
+		if (hasLocation) then
+			TitanPanelSettings.Location = newLocation;
+		end
+	end
+
 	-- Synchronize registered and saved variables
 	TitanVariables_SyncRegisterSavedVariables(TITAN_PANEL_SAVED_VARIABLES, TitanPanelSettings);
-	if (type(TitanPanelSettings.DisabledModules) ~= "table") then
-		TitanPanelSettings.DisabledModules = {
-			["TitanStanceSets"] = 1,
-			["ZoneSpeed"] = 1,
-		};
-	end
 	if (type(TitanPanelSettings.TexturePath) == "string") then
 		TitanPanelSettings.TexturePath = string.gsub(TitanPanelSettings.TexturePath, "Interface\\AddOns\\Titan\\", "Interface\\AddOns\\TitanPanel\\");
 	end
@@ -323,13 +337,27 @@ function TitanVariables_UseSettings()
 	TitanCopyPluginSettings = TitanCopyPlayerSettings["Plugins"];
 	TitanCopyPanelSettings = TitanCopyPlayerSettings["Panel"];
 
-	for index, id in TitanPanelSettings["Buttons"] do
-		local currentButton = TitanUtils_GetButton(TitanPanelSettings["Buttons"][index]);
-		currentButton:Hide();					
+	local oldButtons = {};
+	if (TitanPanelSettings and type(TitanPanelSettings["Buttons"]) == "table") then
+		for index, id in TitanPanelSettings["Buttons"] do
+			oldButtons[index] = id;
+			local currentButton = TitanUtils_GetButton(id);
+			if (currentButton) then
+				currentButton:Hide();
+			end
+		end
 	end
 
-	for index, id in TitanCopyPanelSettings do
-		TitanPanelSetVar(index, TitanCopyPanelSettings[index]);
+	for index, val in TitanCopyPanelSettings do
+		if ((index == "Buttons" or index == "Location") and type(val) == "table") then
+			local copy = {};
+			for k, v in val do
+				copy[k] = v;
+			end
+			TitanPanelSetVar(index, copy);
+		else
+			TitanPanelSetVar(index, val);
+		end
 	end
 
 	for index, id in TitanCopyPluginSettings do
@@ -337,6 +365,8 @@ function TitanVariables_UseSettings()
 			TitanSetVar(index, var, TitanCopyPluginSettings[index][var])
 		end
 	end
+
+	TitanModule_SyncDiff(oldButtons, TitanPanelSettings["Buttons"]);
 
 	TitanPanel_InitPanelBarButton();
 	TitanPanel_InitPanelButtons();		

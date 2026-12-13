@@ -46,8 +46,7 @@ TITAN_PANEL_SAVED_VARIABLES = {
 	ToolTipsShown = 1,
 	DisableFont = TITAN_NIL,
 	CastingBar = 1,
-	TexturePath = "Interface\\AddOns\\TitanPanel\\Artwork\\",
-	DisabledModules = TITAN_NIL
+	TexturePath = "Interface\\AddOns\\TitanPanel\\Artwork\\"
 };
 
 TitanSkins = {
@@ -766,12 +765,20 @@ function TitanPanel_RemoveButton(id)
 		return;
 	end 
 	
+	local currentIndex = TitanUtils_GetCurrentIndex(TitanPanelSettings.Buttons, id);
+	if ( not currentIndex ) then
+		return;
+	end
+
 	local i = TitanPanel_GetButtonNumber(id)
 	local currentButton = TitanUtils_GetButton(id);
-	currentButton:Hide();					
+	if ( currentButton ) then
+		currentButton:Hide();
+	end
 
 	TitanPanel_ReOrder(i);
-	table.remove(TitanPanelSettings.Buttons, TitanUtils_GetCurrentIndex(TitanPanelSettings.Buttons, id));
+	table.remove(TitanPanelSettings.Buttons, currentIndex);
+	TitanModule_Disable(id);
 	TitanPanel_InitPanelButtons();
 end
 
@@ -780,11 +787,16 @@ function TitanPanel_AddButton(id)
 		return;
 	end 
 
+	if ( TitanPanel_IsPluginShown(id) ) then
+		return;
+	end
+
 	local i = TitanPanel_GetButtonNumber(id)
 	TitanPanelSettings.Location[i] = TITAN_PANEL_SELECTED;
 
 	table.insert(TitanPanelSettings.Buttons, id);	
 
+	TitanModule_Enable(id);
 	TitanPanel_InitPanelButtons();
 end
 
@@ -1048,9 +1060,6 @@ function TitanPanelRightClickMenu_PrepareBarMenu()
 		if ( UIDROPDOWNMENU_MENU_VALUE == "Skins" or UIDROPDOWNMENU_MENU_VALUE == "SkinsAux" ) then
 			TitanPanel_SkinsMenu();
 		end
-		if ( UIDROPDOWNMENU_MENU_VALUE == "Modules" ) then
-			TitanPanel_ModulesMenu();
-		end
 		return;
 	end
 	
@@ -1100,12 +1109,6 @@ function TitanPanel_MainMenu()
 	end
 
 	TitanPanelRightClickMenu_AddSpacer();
-
-	info = {};
-	info.text = TITAN_PANEL_MENU_MODULES;
-	info.value = "Modules";
-	info.hasArrow = 1;
-	UIDropDownMenu_AddButton(info);
 
 	if frame == "TitanPanelBarButton" then
 		info = {};
@@ -1269,24 +1272,6 @@ function TitanPanel_SkinMenu_SetSkin()
 	TitanPanel_SetSkin(this.value);
 end
 
-function TitanPanel_ModulesMenu()
-	local info = {};
-	for index, id in TitanPluginsIndex do
-		if (id ~= "AutoHide" and id ~= "AuxAutoHide") then
-			local plugin = TitanUtils_GetPlugin(id);
-			if (plugin and plugin.menuText) then
-				info = {};
-				info.text = plugin.menuText;
-				info.value = id;
-				info.func = TitanModule_Toggle;
-				info.checked = TitanModule_IsEnabled(id);
-				info.keepShownOnClick = 1;
-				UIDropDownMenu_AddButton(info, UIDROPDOWNMENU_MENU_LEVEL);
-			end
-		end
-	end
-end
-
 function TitanPanel_SkinsMenu()
 	local info = {};
 
@@ -1375,7 +1360,7 @@ function TitanPanel_BuildOtherPluginsMenu()
 		end
 			
 		if ( UIDROPDOWNMENU_MENU_VALUE == "Addons_" .. plugin.category ) then
-			if (not plugin.builtIn and TitanModule_IsEnabled(id)) then
+			if (not plugin.builtIn) then
 				checked = nil;
 				if ( TitanPanel_IsPluginShown(id) ) then
 					checked = 1;
@@ -1407,7 +1392,7 @@ function TitanPanel_BuildPluginsMenu()
 		
 		for index, id in TitanPluginsIndex do
 			plugin = TitanUtils_GetPlugin(id);
-			if ( plugin.builtIn and TitanModule_IsEnabled(id) and ( TitanPanel_GetPluginSide(id) == "Left") ) then
+			if ( plugin.builtIn and ( TitanPanel_GetPluginSide(id) == "Left") ) then
 				checked = nil;
 				if ( TitanPanel_IsPluginShown(id) ) then
 					checked = 1;
@@ -1432,7 +1417,7 @@ function TitanPanel_BuildPluginsMenu()
 	
 		for index, id in TitanPluginsIndex do
 			plugin = TitanUtils_GetPlugin(id);
-			if ( plugin.builtIn and TitanModule_IsEnabled(id) and ( TitanPanel_GetPluginSide(id) == "Right") ) then
+			if ( plugin.builtIn and ( TitanPanel_GetPluginSide(id) == "Right") ) then
 				checked = nil;
 				if ( TitanPanel_IsPluginShown(id) ) then
 					checked = 1;
@@ -1459,7 +1444,7 @@ function TitanPanel_BuildPluginsMenu()
 		
 		for index, id in TitanPluginsIndex do
 			plugin = TitanUtils_GetPlugin(id);
-			if ( plugin.builtIn and TitanModule_IsEnabled(id) and ( TitanPanel_GetPluginSide(id) == "Left") ) then
+			if ( plugin.builtIn and ( TitanPanel_GetPluginSide(id) == "Left") ) then
 				checked = nil;
 				if ( TitanPanel_IsPluginShown(id) ) then
 					checked = 1;
@@ -1484,7 +1469,7 @@ function TitanPanel_BuildPluginsMenu()
 	
 		for index, id in TitanPluginsIndex do
 			plugin = TitanUtils_GetPlugin(id);
-			if ( plugin.builtIn and TitanModule_IsEnabled(id) and ( TitanPanel_GetPluginSide(id) == "Right") ) then
+			if ( plugin.builtIn and ( TitanPanel_GetPluginSide(id) == "Right") ) then
 				checked = nil;
 				if ( TitanPanel_IsPluginShown(id) ) then
 					checked = 1;
@@ -1515,7 +1500,7 @@ function TitanPanel_IsPluginShown(id)
 end
 
 function TitanPanel_GetPluginSide(id)
-	if ( TITAN_CLOCK_ID and TitanModule_IsEnabled(TITAN_CLOCK_ID) and id == TITAN_CLOCK_ID and TitanGetVar(TITAN_CLOCK_ID, "DisplayOnRightSide") ) then
+	if ( TITAN_CLOCK_ID and id == TITAN_CLOCK_ID and TitanGetVar(TITAN_CLOCK_ID, "DisplayOnRightSide") ) then
 		return "Right";
 	elseif ( TitanPanelButton_IsIcon(id) ) then
 		return "Right";
@@ -1540,7 +1525,7 @@ function TitanPanel_ResetBar()
 	TitanSettings.Players[playerName.."@"..serverName].Plugins = {};
 	TitanSettings.Players[playerName.."@"..serverName].Panel = {}
 	TitanSettings.Players[playerName.."@"..serverName].Panel.Buttons = TITAN_PANEL_INITIAL_PLUGINS;
-	TitanSettings.Players[playerName.."@"..serverName].Panel.Locations = TITAN_PANEL_INITIAL_PLUGIN_LOCATION;
+	TitanSettings.Players[playerName.."@"..serverName].Panel.Location = TITAN_PANEL_INITIAL_PLUGIN_LOCATION;
 	
 	TITAN_FIRST_LOAD = 1;		
 

@@ -21,8 +21,16 @@ function TitanPanelClockButton_OnLoad()
 			Format = TITAN_CLOCK_FORMAT_12H,
 			DisplayOnRightSide = 1,
 		},
+		onEnable = TitanPanelClockButton_OnEnable,
 		onDisable = TitanPanelClockButton_OnDisable,
 	};
+end
+
+function TitanPanelClockButton_OnEnable()
+	local realmName = GetCVar("realmName");
+	if ( ServerTimeOffsets and realmName and ServerTimeOffsets[realmName] ) then
+		TitanSetVar(TITAN_CLOCK_ID, "OffsetHour", ServerTimeOffsets[realmName]);
+	end
 end
 
 function TitanPanelClockButton_OnDisable()

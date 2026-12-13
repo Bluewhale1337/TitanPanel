@@ -10,6 +10,16 @@ This is a fork of original Titan for 1.12 client with backported functionalities
 
 ## Changelog
 
+**Version 2.21T.3**
+
+* Added `TitanReagents` module to track class-specific reagents/consumables in bags with pinned display, configurable low-stock thresholds, and zero-count toggle.
+* Added `TitanTracking` module to show active tracking with dynamic bar icon, quick spellbook switcher dropdown, Shift+Left-click cancel, and optional minimap tracking icon hiding.
+* Added `TitanTravel` module to display Hearthstone bind location and live cooldown alongside class teleports, portals, and engineering transporters with vendor/trade/mail/bank safety guards.
+* Added `TitanLockouts` module to track saved raid/instance IDs and reset countdowns across characters (`TitanSettings.Lockouts`).
+* Added `TitanRested` module to track live rested XP and project offline rested XP across alts (`TitanSettings.Rested`) with a default 112% cap (configurable to 150%).
+* Unified module enable/disable state with bar visibility (`TitanPanelSettings.Buttons` as single source of truth): adding a plugin enables it, removing/hiding it disables it, and removed the redundant **Modules** submenu.
+* Added automatic migration for legacy `DisabledModules` SavedVariables, synchronized profile loading (`Load Settings`), mid-session enable/disable hardening across plugins, and silent background data persistence for `TitanRested` and `TitanLockouts` when hidden.
+
 **Version 2.21T.2**
 * Consolidated all modules into the single `TitanPanel/` root addon folder (`TitanPanel.toc`), updated all `Interface\AddOns\TitanPanel\` artwork/skin paths, and added SavedVariables `TexturePath` migration.
 * Added in-game **Modules** submenu to enable/disable modules per character without `/reload`, unregistering events, hiding auxiliary frames, and guarding hooks when disabled.
@@ -17,11 +27,6 @@ This is a fork of original Titan for 1.12 client with backported functionalities
 * Fixed `TitanItemBonuses` `OnUpdate` / hook nil error when `BonusScanner` is not installed.
 * Added `TitanReputation` module to track the watched or a selected faction's standing, progress, percentage, and session reputation gain.
 * Added `TitanBuffs` module to display an inline bar icon list separating weapon enchants, buffs, and debuffs with optional default `BuffFrame`/`TemporaryEnchantFrame` replacement.
-* Added `TitanReagents` module to track class-specific reagents/consumables in bags with pinned display, configurable low-stock thresholds, and zero-count toggle.
-* Added `TitanTracking` module to show active tracking with dynamic bar icon, quick spellbook switcher dropdown, Shift+Left-click cancel, and optional minimap tracking icon hiding.
-* Added `TitanTravel` module to display Hearthstone bind location and live cooldown alongside class teleports, portals, and engineering transporters with vendor/trade/mail/bank safety guards.
-* Added `TitanLockouts` module to track saved raid/instance IDs and reset countdowns across characters (`TitanSettings.Lockouts`).
-* Added `TitanRested` module to track live rested XP and project offline rested XP across alts (`TitanSettings.Rested`) with a default 112% cap (configurable to 150%).
 
 **Version 2.21T.1**
 * Fixed Blizzard UI taint blocking quests requiring money (`TitanHonorPlus` hooks on `QuestRewardCompleteButton_OnClick` / `StaticPopup_OnHide` and `TitanMoney` global override of `OpenCoinPickupFrame`).

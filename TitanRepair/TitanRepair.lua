@@ -96,6 +96,7 @@ function TitanPanelRepairButton_OnLoad()
 	    ShowInventory = 1 -- this is no longer a problem :-D
 	},
 	onEnable = TitanPanelRepairButton_OnEnable,
+	onDisable = TitanPanelRepairButton_OnDisable,
     };
 end
 
@@ -107,6 +108,10 @@ function TitanPanelRepairButton_OnEnable()
     TitanPanelRepairButton:RegisterEvent("MERCHANT_SHOW");
     TitanPanelRepairButton:RegisterEvent("MERCHANT_CLOSED");
     TitanPanelRepairButton_ScanAllItems();
+end
+
+function TitanPanelRepairButton_OnDisable()
+    Tit_R_CheckForUpdate = false;
 end
 
 function TitanPanelRepairButton_ScanAllItems()

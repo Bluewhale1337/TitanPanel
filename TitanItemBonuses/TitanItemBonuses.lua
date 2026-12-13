@@ -69,6 +69,11 @@ TitanItemBonuses_active = nil;
 
 function TitanPanelItemBonusesButton_OnEnable()
 	TitanPanelItemBonusesButton:RegisterEvent("PLAYER_ENTERING_WORLD");
+	TitanItemBonuses_active = 1;
+end
+
+function TitanPanelItemBonusesButton_OnDisable()
+	TitanItemBonuses_active = nil;
 end
 
 function TitanPanelItemBonusesButton_OnLoad()
@@ -83,6 +88,7 @@ function TitanPanelItemBonusesButton_OnLoad()
 		icon = "Interface\\Icons\\Spell_Nature_EnchantArmor.blp";
 		iconWidth = 16,
 		onEnable = TitanPanelItemBonusesButton_OnEnable,
+		onDisable = TitanPanelItemBonusesButton_OnDisable,
 		savedVariables = {
 			ShowLabelText = 1,
 			ShowColoredText = TITAN_NIL,

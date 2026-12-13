@@ -81,8 +81,9 @@ function TitanPanelLockoutsButton_OnEnable()
 end
 
 function TitanPanelLockoutsButton_OnDisable()
-	TitanPanelLockoutsButton:UnregisterEvent("PLAYER_ENTERING_WORLD");
-	TitanPanelLockoutsButton:UnregisterEvent("UPDATE_INSTANCE_INFO");
+	TitanPanelLockoutsButton:RegisterEvent("PLAYER_ENTERING_WORLD");
+	TitanPanelLockoutsButton:RegisterEvent("UPDATE_INSTANCE_INFO");
+	RequestRaidInfo();
 end
 
 function TitanPanelLockouts_UpdateData()
@@ -122,7 +123,9 @@ function TitanPanelLockouts_UpdateData()
 		instances = instances,
 	};
 
-	TitanPanelButton_UpdateButton(TITAN_LOCKOUTS_ID, 1);
+	if (TitanModule_IsEnabled(TITAN_LOCKOUTS_ID)) then
+		TitanPanelButton_UpdateButton(TITAN_LOCKOUTS_ID, 1);
+	end
 end
 
 function TitanPanelLockoutsButton_OnEvent()

@@ -46,7 +46,9 @@ function TitanPanelRestedButton_OnEnable()
 end
 
 function TitanPanelRestedButton_OnDisable()
-	TitanPanelRestedButton:UnregisterAllEvents();
+	TitanPanelRestedButton:RegisterEvent("PLAYER_ENTERING_WORLD");
+	TitanPanelRestedButton:RegisterEvent("PLAYER_LOGOUT");
+	TitanPanelRested_SaveCurrentChar();
 end
 
 function TitanPanelRestedButton_OnEvent()
@@ -60,7 +62,9 @@ function TitanPanelRestedButton_OnEvent()
 			event == "PLAYER_XP_UPDATE" or
 			event == "PLAYER_LEVEL_UP") then
 		TitanPanelRested_SaveCurrentChar();
-		TitanPanelButton_UpdateButton(TITAN_RESTED_ID, 1);
+		if (TitanModule_IsEnabled(TITAN_RESTED_ID)) then
+			TitanPanelButton_UpdateButton(TITAN_RESTED_ID, 1);
+		end
 	end
 end
 

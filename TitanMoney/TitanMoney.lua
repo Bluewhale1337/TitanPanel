@@ -26,6 +26,10 @@ function TitanPanelMoneyButton_OnEnable()
 	TitanPanelMoneyButton:RegisterEvent("SEND_MAIL_MONEY_CHANGED");
 	TitanPanelMoneyButton:RegisterEvent("SEND_MAIL_COD_CHANGED");
 	TitanPanelMoneyButton:RegisterEvent("PLAYER_ENTERING_WORLD");
+	if (not startMoney) then
+		startMoney = GetMoney();
+		startSessionTime = TitanUtils_GetSessionTime() or 0;
+	end
 end
 
 function TitanPanelMoneyButton_OnEvent() 
@@ -64,7 +68,9 @@ function TitanPanelMoneyGoldButton_OnClick(button)
 end
 
 function TitanPanelMoneyButton_GetTooltipText()
-	local sessionTime = TitanUtils_GetSessionTime() - startSessionTime;
+	startMoney = startMoney or GetMoney();
+	startSessionTime = startSessionTime or 0;
+	local sessionTime = (TitanUtils_GetSessionTime() or 0) - startSessionTime;
 	local initialMoney = startMoney;
 	local fluctMoney = GetMoney() - initialMoney;
 	local fluctMoneyPerHour = TitanPanelMoneyButton_GetMoneyPerHour(fluctMoney, sessionTime);

@@ -25,6 +25,12 @@ function TitanPanelXPButton_OnEnable()
 	TitanPanelXPButton:RegisterEvent("PLAYER_ENTERING_WORLD");
 	TitanPanelXPButton:RegisterEvent("PLAYER_XP_UPDATE");
 	TitanPanelXPButton:RegisterEvent("PLAYER_LEVEL_UP");
+	if (not TitanPanelXPButton.initXP) then
+		TitanPanelXPButton.initXP = UnitXP("player");
+		TitanPanelXPButton.accumXP = 0;
+		TitanPanelXPButton.sessionXP = 0;
+		TitanPanelXPButton.startSessionTime = TitanUtils_GetSessionTime() or 0;
+	end
 end
 
 function TitanPanelXPButton_OnShow()
@@ -58,15 +64,20 @@ function TitanPanelXPButton_GetButtonText(id)
 	local totalXP = UnitXPMax("player");
 	local currentXP = UnitXP("player");
 	local toLevelXP = totalXP - currentXP;	
-	local sessionXP = button.sessionXP;
+	local sessionXP = button.sessionXP or 0;
 	local xpPerHour, xpPerHourText, timeToLevel, timeToLevelText;	
-	local sessionTime = TitanUtils_GetSessionTime() - button.startSessionTime;
+	local sessionTime = (TitanUtils_GetSessionTime() or 0) - (button.startSessionTime or 0);
 	local levelTime = TitanUtils_GetLevelTime();
 	
 	if (levelTime) then
 		if (TitanGetVar(TITAN_XP_ID, "ShowXPPerHourSession")) then		
-			xpPerHour = sessionXP / sessionTime * 3600;
-			timeToLevel = TitanUtils_Ternary((sessionXP == 0), -1, toLevelXP / sessionXP * sessionTime);
+			if (not sessionTime or sessionTime <= 0) then
+				xpPerHour = 0;
+				timeToLevel = -1;
+			else
+				xpPerHour = sessionXP / sessionTime * 3600;
+				timeToLevel = TitanUtils_Ternary((sessionXP == 0), -1, toLevelXP / sessionXP * sessionTime);
+			end
 		
 			xpPerHourText = format(TITAN_XP_FORMAT, xpPerHour);
 			timeToLevelText = TitanUtils_GetEstTimeText(timeToLevel)
@@ -74,8 +85,13 @@ function TitanPanelXPButton_GetButtonText(id)
 			return TITAN_XP_BUTTON_LABEL_XPHR_SESSION, TitanUtils_GetHighlightText(xpPerHourText),
 				TITAN_XP_BUTTON_LABEL_TOLEVEL_TIME_SESSION, TitanUtils_GetHighlightText(timeToLevelText);
 		else
-			xpPerHour = currentXP / levelTime * 3600;
-			timeToLevel = TitanUtils_Ternary((currentXP == 0), -1, toLevelXP / currentXP * levelTime);
+			if (levelTime <= 0) then
+				xpPerHour = 0;
+				timeToLevel = -1;
+			else
+				xpPerHour = currentXP / levelTime * 3600;
+				timeToLevel = TitanUtils_Ternary((currentXP == 0), -1, toLevelXP / currentXP * levelTime);
+			end
 		
 			xpPerHourText = format(TITAN_XP_FORMAT, xpPerHour);
 			timeToLevelText = TitanUtils_GetEstTimeText(timeToLevel);
@@ -87,18 +103,31 @@ function TitanPanelXPButton_GetButtonText(id)
 end
 
 function TitanPanelXPButton_GetTooltipText()
-	local totalTime = TitanUtils_GetTotalTime();
-	local sessionTime = TitanUtils_GetSessionTime() - this.startSessionTime;
-	local levelTime = TitanUtils_GetLevelTime();
+	local totalTime = TitanUtils_GetTotalTime() or 0;
+	local sessionTime = (TitanUtils_GetSessionTime() or 0) - (this.startSessionTime or 0);
+	local levelTime = TitanUtils_GetLevelTime() or 0;
 	local totalXP = UnitXPMax("player");
 	local currentXP = UnitXP("player");
 	local toLevelXP = totalXP - currentXP;
-	local currentXPPercent = currentXP / totalXP * 100;
-	local toLevelXPPercent = toLevelXP / totalXP * 100;
-	local xpPerHourThisLevel = currentXP / levelTime * 3600;
-	local xpPerHourThisSession = this.sessionXP / sessionTime * 3600;
-	local estTimeToLevelThisLevel = TitanUtils_Ternary((currentXP == 0), -1, toLevelXP / currentXP * levelTime);
-	local estTimeToLevelThisSession = TitanUtils_Ternary((this.sessionXP == 0), -1, toLevelXP / this.sessionXP * sessionTime);
+	local sessionXP = this.sessionXP or 0;
+	local currentXPPercent = 0;
+	local toLevelXPPercent = 0;
+	if (totalXP > 0) then
+		currentXPPercent = currentXP / totalXP * 100;
+		toLevelXPPercent = toLevelXP / totalXP * 100;
+	end
+	local xpPerHourThisLevel = 0;
+	local estTimeToLevelThisLevel = -1;
+	if (levelTime > 0) then
+		xpPerHourThisLevel = currentXP / levelTime * 3600;
+		estTimeToLevelThisLevel = TitanUtils_Ternary((currentXP == 0), -1, toLevelXP / currentXP * levelTime);
+	end
+	local xpPerHourThisSession = 0;
+	local estTimeToLevelThisSession = -1;
+	if (sessionTime and sessionTime > 0) then
+		xpPerHourThisSession = sessionXP / sessionTime * 3600;
+		estTimeToLevelThisSession = TitanUtils_Ternary((sessionXP == 0), -1, toLevelXP / sessionXP * sessionTime);
+	end
 	
 	return ""..
 		TITAN_XP_TOOLTIP_TOTAL_TIME.."\t"..TitanUtils_GetHighlightText(TitanUtils_GetAbbrTimeText(totalTime)).."\n"..
@@ -108,7 +137,7 @@ function TitanPanelXPButton_GetTooltipText()
 		TITAN_XP_TOOLTIP_TOTAL_XP.."\t"..TitanUtils_GetHighlightText(totalXP).."\n".. 
 		TITAN_XP_TOOLTIP_LEVEL_XP.."\t"..TitanUtils_GetHighlightText(format(TITAN_XP_PERCENT_FORMAT, currentXP, currentXPPercent)).."\n".. 
 		TITAN_XP_TOOLTIP_TOLEVEL_XP.."\t"..TitanUtils_GetHighlightText(format(TITAN_XP_PERCENT_FORMAT, toLevelXP, toLevelXPPercent)).."\n"..
-		TITAN_XP_TOOLTIP_SESSION_XP.."\t"..TitanUtils_GetHighlightText(this.sessionXP).."\n"..
+		TITAN_XP_TOOLTIP_SESSION_XP.."\t"..TitanUtils_GetHighlightText(sessionXP).."\n"..
 		"\n"..
 		TITAN_XP_TOOLTIP_XPHR_LEVEL.."\t"..TitanUtils_GetHighlightText(format(TITAN_XP_FORMAT, xpPerHourThisLevel)).."\n"..
 		TITAN_XP_TOOLTIP_XPHR_SESSION.."\t"..TitanUtils_GetHighlightText(format(TITAN_XP_FORMAT, xpPerHourThisSession)).."\n"..
