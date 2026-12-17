@@ -1,0 +1,218 @@
+<Ui xmlns="http://www.blizzard.com/wow/ui/" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.blizzard.com/wow/ui/
+..\FrameXML\UI.xsd">
+	<Script file="Localization.lua"/>
+	<Script file="TitanDoTsData.lua"/>
+	<Script file="TitanDoTs.lua"/>
+
+	<GameTooltip name="TitanDoTsScanTooltip" inherits="GameTooltipTemplate" parent="UIParent" hidden="true"/>
+
+	<Button name="TitanDoTsIconTemplate" virtual="true" hidden="true">
+		<Size>
+			<AbsDimension x="16" y="16"/>
+		</Size>
+		<Layers>
+			<Layer level="ARTWORK">
+				<Texture name="$parentIcon">
+					<Size>
+						<AbsDimension x="16" y="16"/>
+					</Size>
+					<Anchors>
+						<Anchor point="LEFT"/>
+					</Anchors>
+				</Texture>
+			</Layer>
+			<Layer level="OVERLAY">
+				<Texture name="$parentBorder" file="Interface\Buttons\UI-Debuff-Overlays" hidden="true">
+					<Size>
+						<AbsDimension x="18" y="18"/>
+					</Size>
+					<Anchors>
+						<Anchor point="CENTER" relativeTo="$parentIcon" relativePoint="CENTER"/>
+					</Anchors>
+					<TexCoords left="0.296875" right="0.5703125" top="0" bottom="0.515625"/>
+				</Texture>
+				<FontString name="$parentDuration" inherits="GameFontHighlightSmall" justifyH="LEFT">
+					<Anchors>
+						<Anchor point="LEFT" relativeTo="$parentIcon" relativePoint="RIGHT">
+							<Offset>
+								<AbsDimension x="2" y="0"/>
+							</Offset>
+						</Anchor>
+					</Anchors>
+				</FontString>
+			</Layer>
+		</Layers>
+		<Scripts>
+			<OnLoad>
+				this:RegisterForClicks("LeftButtonUp", "RightButtonUp");
+			</OnLoad>
+			<OnClick>
+				TitanPanelDoTsIcon_OnClick(arg1);
+			</OnClick>
+			<OnEnter>
+				TitanPanelDoTsIcon_OnEnter();
+			</OnEnter>
+			<OnLeave>
+				TitanPanelDoTsIcon_OnLeave();
+			</OnLeave>
+		</Scripts>
+	</Button>
+
+	<Frame name="TitanDoTsBarRowTemplate" virtual="true" hidden="true">
+		<Size>
+			<AbsDimension x="182" y="18"/>
+		</Size>
+		<Layers>
+			<Layer level="ARTWORK">
+				<Texture name="$parentIcon">
+					<Size>
+						<AbsDimension x="16" y="16"/>
+					</Size>
+					<Anchors>
+						<Anchor point="LEFT">
+							<Offset>
+								<AbsDimension x="1" y="0"/>
+							</Offset>
+						</Anchor>
+					</Anchors>
+				</Texture>
+			</Layer>
+		</Layers>
+		<Frames>
+			<StatusBar name="$parentBar">
+				<Size>
+					<AbsDimension x="162" y="16"/>
+				</Size>
+				<Anchors>
+					<Anchor point="LEFT" relativeTo="$parentIcon" relativePoint="RIGHT">
+						<Offset>
+							<AbsDimension x="2" y="0"/>
+						</Offset>
+					</Anchor>
+				</Anchors>
+				<Layers>
+					<Layer level="BACKGROUND">
+						<Texture name="$parentBg">
+							<Color r="0.08" g="0.08" b="0.08" a="0.75"/>
+						</Texture>
+					</Layer>
+					<Layer level="OVERLAY">
+						<FontString name="$parentText" inherits="GameFontHighlightSmall" justifyH="LEFT">
+							<Size>
+								<AbsDimension x="122" y="14"/>
+							</Size>
+							<Anchors>
+								<Anchor point="LEFT">
+									<Offset>
+										<AbsDimension x="4" y="0"/>
+									</Offset>
+								</Anchor>
+							</Anchors>
+						</FontString>
+						<FontString name="$parentTime" inherits="GameFontHighlightSmall" justifyH="RIGHT">
+							<Size>
+								<AbsDimension x="34" y="14"/>
+							</Size>
+							<Anchors>
+								<Anchor point="RIGHT">
+									<Offset>
+										<AbsDimension x="-3" y="0"/>
+									</Offset>
+								</Anchor>
+							</Anchors>
+						</FontString>
+					</Layer>
+				</Layers>
+				<BarTexture file="Interface\TargetingFrame\UI-StatusBar"/>
+			</StatusBar>
+		</Frames>
+	</Frame>
+
+	<Frame name="TitanDoTsFloatingFrame" parent="UIParent" movable="true" clampedToScreen="true" enableMouse="true" hidden="true" frameStrata="MEDIUM">
+		<Size>
+			<AbsDimension x="186" y="24"/>
+		</Size>
+		<Anchors>
+			<Anchor point="CENTER" relativeTo="UIParent" relativePoint="CENTER">
+				<Offset>
+					<AbsDimension x="0" y="-120"/>
+				</Offset>
+			</Anchor>
+		</Anchors>
+		<Frames>
+			<Frame name="$parentHeader" hidden="true">
+				<Size>
+					<AbsDimension x="186" y="16"/>
+				</Size>
+				<Anchors>
+					<Anchor point="TOPLEFT"/>
+				</Anchors>
+				<Layers>
+					<Layer level="BACKGROUND">
+						<Texture name="$parentBg">
+							<Color r="0.1" g="0.1" b="0.1" a="0.85"/>
+						</Texture>
+					</Layer>
+					<Layer level="ARTWORK">
+						<FontString name="$parentTitle" inherits="GameFontNormalSmall" justifyH="CENTER" text="Titan DoTs">
+							<Anchors>
+								<Anchor point="CENTER"/>
+							</Anchors>
+						</FontString>
+					</Layer>
+				</Layers>
+			</Frame>
+		</Frames>
+		<Scripts>
+			<OnMouseDown>
+				TitanDoTsFloating_OnDragStart();
+			</OnMouseDown>
+			<OnMouseUp>
+				TitanDoTsFloating_OnDragStop();
+			</OnMouseUp>
+		</Scripts>
+	</Frame>
+
+	<Frame parent="UIParent">
+		<Frames>
+			<Button name="TitanPanelDoTsButton" inherits="TitanPanelButtonTemplate" frameStrata="FULLSCREEN" toplevel="true">
+				<Size>
+					<AbsDimension x="36" y="16"/>
+				</Size>
+				<Layers>
+					<Layer level="ARTWORK">
+						<FontString name="$parentText" inherits="GameFontNormalSmall" justifyH="LEFT" hidden="true">
+							<Anchors>
+								<Anchor point="LEFT">
+									<Offset>
+										<AbsDimension x="0" y="1"/>
+									</Offset>
+								</Anchor>
+							</Anchors>
+						</FontString>
+					</Layer>
+				</Layers>
+				<Scripts>
+					<OnLoad>
+						TitanPanelDoTsButton_OnLoad();
+						TitanPanelButton_OnLoad();
+					</OnLoad>
+					<OnEvent>
+						TitanPanelDoTsButton_OnEvent();
+					</OnEvent>
+					<OnShow>
+						TitanPanelDoTsButton_OnShow();
+						TitanPanelButton_OnShow();
+					</OnShow>
+					<OnHide>
+						TitanPanelDoTsButton_OnHide();
+					</OnHide>
+					<OnUpdate>
+						TitanPanelButton_OnUpdate(arg1);
+						TitanPanelDoTsButton_OnUpdate(arg1);
+					</OnUpdate>
+				</Scripts>
+			</Button>
+		</Frames>
+	</Frame>
+</Ui>

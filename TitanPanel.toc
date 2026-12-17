@@ -24,6 +24,7 @@ TitanBag\TitanBag.xml
 TitanBuffs\TitanBuffs.xml
 TitanClock\TitanClock.xml
 TitanCoords\TitanCoords.xml
+TitanDoTs\TitanDoTs.xml
 TitanHonorPlus\TitanHonorPlus.xml
 TitanItemBonuses\TitanItemBonuses.xml
 TitanLockouts\TitanLockouts.xml

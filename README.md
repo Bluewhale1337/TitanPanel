@@ -13,6 +13,7 @@ Further code modifications were done manually.
 
 **Version 2.21T.3**
 
+* Added `TitanDoTs` module to track player-cast DoTs and debuffs with independently toggleable inline Titan bar icons and movable floating timer bars.
 * Added `TitanReagents` module to track class-specific reagents/consumables in bags with pinned display, configurable low-stock thresholds, and zero-count toggle.
 * Added `TitanTracking` module to show active tracking with dynamic bar icon, quick spellbook switcher dropdown, Shift+Left-click cancel, and optional minimap tracking icon hiding.
 * Added `TitanTravel` module to display Hearthstone bind location and live cooldown alongside class teleports, portals, and engineering transporters with vendor/trade/mail/bank safety guards.
