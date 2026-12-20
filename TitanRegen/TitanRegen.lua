@@ -45,6 +45,9 @@ function TitanPanelTitanRegenButton_OnEnable()
 	TitanPanelTitanRegenButton:RegisterEvent("PLAYER_ENTERING_WORLD");
 	TitanPanelTitanRegenButton:RegisterEvent("PLAYER_REGEN_DISABLED");
 	TitanPanelTitanRegenButton:RegisterEvent("PLAYER_REGEN_ENABLED");
+	if (UnitManaMax("player") == 0) then
+		TitanSetVar(TITAN_REGEN_ID, "ShowMPRegen", 0);
+	end
 end
 
 function TitanPanelTitanRegenButton_OnEvent()

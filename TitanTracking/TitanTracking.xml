@@ -1,0 +1,26 @@
+<Ui xmlns="http://www.blizzard.com/wow/ui/" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.blizzard.com/wow/ui/
+..\FrameXML\UI.xsd">
+	<Script file="TitanTracking.lua"/>
+	<Frame parent="UIParent">
+		<Frames>
+			<Button name="TitanPanelTrackingButton" inherits="TitanPanelComboTemplate" frameStrata="FULLSCREEN" toplevel="true">
+				<Scripts>
+					<OnLoad>
+						TitanPanelTrackingButton_OnLoad();
+						TitanPanelButton_OnLoad();
+					</OnLoad>
+					<OnEvent>
+						TitanPanelTrackingButton_OnEvent();
+					</OnEvent>
+					<OnClick>
+						if (arg1 == "LeftButton") then
+							TitanPanelTrackingButton_OnClick(arg1);
+						else
+							TitanPanelButton_OnClick(arg1);
+						end
+					</OnClick>
+				</Scripts>
+			</Button>
+		</Frames>
+	</Frame>
+</Ui>

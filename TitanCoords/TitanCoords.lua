@@ -32,6 +32,19 @@ function TitanPanelCoordsButton_OnEnable()
 	TitanPanelCoordsButton:RegisterEvent("ZONE_CHANGED_NEW_AREA");
 	TitanPanelCoordsButton:RegisterEvent("MINIMAP_ZONE_CHANGED");
 	TitanPanelCoordsButton:RegisterEvent("PLAYER_ENTERING_WORLD");
+	TitanPanelCoordsButton_UpdateZoneInfo(TitanPanelCoordsButton);
+	if (TitanMapFrame) then
+		TitanMapFrame:Show();
+	end
+	if (TitanMapCursorCoords and TitanMapPlayerCoords) then
+		if (TitanGetVar(TITAN_COORDS_ID, "ShowCoordsOnMap")) then
+			TitanMapCursorCoords:Show();
+			TitanMapPlayerCoords:Show();
+		else
+			TitanMapCursorCoords:Hide();
+			TitanMapPlayerCoords:Hide();
+		end
+	end
 end
 
 function TitanPanelCoordsButton_OnDisable()
@@ -55,13 +68,13 @@ function TitanPanelCoordsButton_GetButtonText(id)
 
 	local locationRichText;
 	if (TitanGetVar(TITAN_COORDS_ID, "ShowColoredText")) then	
-		if (this.isArena) then
+		if (button.isArena) then
 			locationRichText = TitanUtils_GetRedText(locationText);		
-		elseif (this.pvpType == "friendly") then
+		elseif (button.pvpType == "friendly") then
 			locationRichText = TitanUtils_GetGreenText(locationText);
-		elseif (this.pvpType == "hostile") then
+		elseif (button.pvpType == "hostile") then
 			locationRichText = TitanUtils_GetRedText(locationText);
-		elseif (this.pvpType == "contested") then
+		elseif (button.pvpType == "contested") then
 			locationRichText = TitanUtils_GetNormalText(locationText);
 		else
 			locationRichText = TitanUtils_GetNormalText(locationText);
@@ -125,11 +138,12 @@ function TitanPanelCoordsButton_OnClick(button)
 	end
 end
 
-function TitanPanelCoordsButton_UpdateZoneInfo()
-	this.zoneText = GetZoneText();
-	this.subZoneText = GetSubZoneText();
-	this.minimapZoneText = GetMinimapZoneText();
-	this.pvpType, this.factionName, this.isArena = GetZonePVPInfo();
+function TitanPanelCoordsButton_UpdateZoneInfo(frame)
+	local btn = frame or TitanPanelCoordsButton;
+	btn.zoneText = GetZoneText();
+	btn.subZoneText = GetSubZoneText();
+	btn.minimapZoneText = GetMinimapZoneText();
+	btn.pvpType, btn.factionName, btn.isArena = GetZonePVPInfo();
 end
 
 function TitanPanelRightClickMenu_PrepareCoordsMenu()

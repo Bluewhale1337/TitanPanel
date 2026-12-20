@@ -58,6 +58,7 @@ function TitanPanelRiderButton_OnEnable()
 	TitanPanelRiderButton:RegisterEvent("DELETE_ITEM_CONFIRM");
 	TitanPanelRiderButton:RegisterEvent("PLAYER_ENTERING_WORLD");
 	TitanPanelRiderButton:RegisterEvent("PLAYER_UNGHOST");
+	combat_flag = (UnitAffectingCombat("player") == 1);
 end
 
 function TitanPanelRiderButton_GetButtonText(id)

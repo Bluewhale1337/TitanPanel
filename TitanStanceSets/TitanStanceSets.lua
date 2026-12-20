@@ -32,6 +32,17 @@ function TitanPanelStanceSetsButton_OnEnable()
 	TitanStanceSetsFrame:RegisterEvent("SPELLS_CHANGED");
 	TitanWeaponQuickSwapFrame:RegisterEvent("ITEM_LOCK_CHANGED");
 	TitanPanelStanceSetsButton:RegisterEvent("VARIABLES_LOADED");
+	if (not TitanStanceSetsOptions) then
+		TitanStanceSetsOptions = {};
+	end
+	if (TitanStanceSetsOptions.TitanStanceSetsLocked == nil) then
+		TitanStanceSetsOptions.TitanStanceSetsLocked = false;
+	end
+	if (TitanStanceSetsOptions.ShowStance == nil) then
+		TitanStanceSetsOptions.ShowStance = true;
+	end
+	TitanStanceSets_UpdateLock();
+	TitanStanceSets_SpellsChanged();
 end
 
 function TitanPanelStanceSetsButton_OnDisable()

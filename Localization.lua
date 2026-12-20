@@ -34,7 +34,6 @@ function TitanLocalizeEN()
 	TITAN_PANEL_MENU_DISPLAY_BOTH = "Display both bars";
 	TITAN_PANEL_MENU_DISABLE_PUSH = "Disable screen adjust";
 	TITAN_PANEL_MENU_BUILTINS = "Titan Built-ins";
-	TITAN_PANEL_MENU_MODULES = "Modules";
 	TITAN_PANEL_MENU_LEFT_SIDE = "Left Side";
 	TITAN_PANEL_MENU_RIGHT_SIDE = "Right Side";
 	TITAN_PANEL_MENU_LOAD_SETTINGS = "Load Settings";
